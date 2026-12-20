@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Yohan Lemonnier — Management, relation client &amp; projet hospitalier</title>
+<meta name="description" content="Yohan Lemonnier, basé à Meaux / Villenoy : responsable d'établissement et commercial, en reconversion vers le métier de brancardier. Parcours, compétences et contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1e33; --navy-2:#102a46; --navy-3:#173a5e;
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#edf1f6;
+  --ink:#12202f; --muted:#4e6072; --faint:#71859a; --line:#d9e1eb;
+  --accent:#b06f2a; --accent-strong:#8a5518; --accent-soft:#f6e9d7; --accent-on-dark:#e6b47c;
+  --on-navy:#ffffff; --on-navy-muted:#bccddd;
+  --radius:16px; --radius-lg:22px;
+  --shadow-sm:0 1px 2px rgba(11,30,51,.05),0 6px 18px rgba(11,30,51,.06);
+  --shadow:0 2px 4px rgba(11,30,51,.05),0 20px 44px rgba(11,30,51,.10);
+  --shadow-lg:0 30px 64px rgba(4,14,26,.34);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#081422; --surface:#0f2338; --surface-2:#152d47;
+    --ink:#edf3f9; --muted:#aebfd1; --faint:#8ba2b8; --line:#213b57;
+    --accent:#d99a55; --accent-strong:#efbc82; --accent-soft:#2b2113;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.28);
+    --shadow:0 2px 4px rgba(0,0,0,.3),0 20px 44px rgba(0,0,0,.34);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.nav :focus-visible,.hero :focus-visible,.contact :focus-visible,.project :focus-visible{outline-color:var(--accent-on-dark)}
+::selection{background:var(--accent-soft);color:var(--ink)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.1;letter-spacing:-.022em;margin:0}
+h2{font-size:clamp(29px,4.2vw,41px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+.eyebrow{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--accent-strong);margin-bottom:13px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);border-radius:2px;flex:none}
+.lead{color:var(--muted);font-size:17.5px;line-height:1.65;max-width:66ch}
+section{padding:76px 0 6px}
+.section-head{margin-bottom:34px}
+.section-head .lead{margin-top:13px}
+
+/* ---------- Navigation ---------- */
+.nav{position:sticky;top:0;z-index:30;background:rgba(9,25,42,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.09)}
+.nav-in{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap;padding:10px 0}
+.mono{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#c9833d,#a3641f);color:#fff;display:grid;place-items:center;font-size:14.5px;font-weight:800;letter-spacing:.03em;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{position:relative;color:var(--on-navy-muted);text-decoration:none;font-size:14.5px;font-weight:600;padding:10px 12px;min-height:42px;display:inline-flex;align-items:center;transition:color .18s ease}
+.nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:var(--accent-on-dark);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a.active{color:#fff}
+.nav-call{margin-left:10px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 19px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .18s ease,transform .18s ease}
+.nav-call:hover{background:var(--accent-soft);transform:translateY(-1px)}
+@media(max-width:860px){.nav-links{display:none}.nav-call{margin-left:auto}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:var(--on-navy);padding:72px 0 78px;overflow:hidden;
+  background:
+    radial-gradient(820px 460px at 92% -14%,rgba(64,116,170,.5) 0%,transparent 62%),
+    radial-gradient(560px 380px at -8% 112%,rgba(176,111,42,.20) 0%,transparent 60%),
+    linear-gradient(158deg,#0a1d31 0%,var(--navy-2) 58%,var(--navy-3) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(900px 560px at 70% 0%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(900px 560px at 70% 0%,#000 0%,transparent 75%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.32fr .82fr;gap:52px;align-items:center}
+.hero .eyebrow{color:var(--accent-on-dark)}
+.hero .eyebrow::before{background:var(--accent-on-dark)}
+.hero h1{font-size:clamp(46px,7.2vw,74px);font-weight:800;letter-spacing:-.03em}
+.hero h1 .dot{color:var(--accent-on-dark)}
+.hero-role{font-family:"Archivo",sans-serif;font-size:clamp(19px,2.7vw,24px);font-weight:600;line-height:1.38;letter-spacing:-.012em;color:#e7eff7;margin-top:20px;max-width:30ch}
+.hero-role strong{color:#fff;font-weight:700}
+.tagline{color:var(--on-navy-muted);font-size:16.5px;line-height:1.66;margin-top:14px;max-width:52ch}
+.axes{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.axes li{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.05);color:#eef4fa;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;line-height:1;padding:15px 23px;border-radius:999px;min-height:50px;border:1px solid transparent;transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-accent{background:linear-gradient(160deg,#c9833d,#a96824);color:#fff;box-shadow:0 12px 26px rgba(150,92,28,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-accent:hover{box-shadow:0 16px 32px rgba(150,92,28,.44),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white:hover{background:var(--accent-soft)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.42)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.65)}
+.btn svg{flex:none}
+.hero-meta{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:10px 34px}
+.hero-meta div{min-width:0}
+.hero-meta b{display:block;font-family:"Archivo",sans-serif;font-size:17px;font-weight:800;letter-spacing:-.01em;color:#fff}
+.hero-meta span{display:block;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--on-navy-muted);margin-top:2px}
+
+/* Carte d'identité */
+.id-card{background:#fff;color:#12202f;border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.6)}
+.id-top{display:flex;align-items:center;gap:17px;padding-bottom:22px;border-bottom:1px solid #e4ebf2}
+.id-mono{width:68px;height:68px;border-radius:50%;background:linear-gradient(150deg,var(--navy-3),var(--navy));color:#fff;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-size:24px;font-weight:800;letter-spacing:.02em;flex:none;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--accent)}
+.id-top h2{font-size:22.5px;letter-spacing:-.02em}
+.id-top p{color:#54687c;font-size:14px;line-height:1.5;margin-top:4px}
+.id-rows{list-style:none;margin:8px 0 0;padding:0}
+.id-rows li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #edf2f7}
+.id-rows li:last-child{border-bottom:0;padding-bottom:2px}
+.id-ico{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;flex:none}
+.id-rows small{display:block;color:#7c8fa3;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;margin-bottom:1px}
+.id-rows .val{font-weight:600;font-size:15.5px;line-height:1.45}
+.id-rows a{text-decoration:none;font-weight:600;word-break:break-all;display:inline-flex;align-items:center;min-height:28px}
+.id-rows a:hover{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+.id-card .btn{width:100%;margin-top:22px;background:var(--navy);color:#fff}
+.id-card .btn:hover{background:var(--navy-3)}
+
+/* ---------- À propos ---------- */
+.about-grid{display:grid;grid-template-columns:1.28fr .72fr;gap:44px;align-items:start}
+.about-text{font-size:17px;line-height:1.72;color:var(--muted)}
+.about-text p+p{margin-top:16px}
+.about-text strong{color:var(--ink);font-weight:700}
+.about-text .opening{font-size:19px;line-height:1.6;color:var(--ink);font-weight:500}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:27px;box-shadow:var(--shadow-sm)}
+.facts h3{margin-bottom:6px}
+.facts ul{list-style:none;margin:0;padding:0}
+.facts li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
+.facts li:last-child{border-bottom:0;padding-bottom:0}
+.facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;margin-top:8px}
+.facts li b{font-weight:700}
+
+/* ---------- Projet ---------- */
+.project{position:relative;overflow:hidden;background:linear-gradient(155deg,#0a1d31,var(--navy-2) 62%,var(--navy-3));color:#fff;border-radius:26px;padding:clamp(30px,4.6vw,50px);box-shadow:var(--shadow)}
+.project::after{content:"";position:absolute;right:-110px;top:-110px;width:320px;height:320px;border-radius:50%;border:46px solid rgba(176,111,42,.15);pointer-events:none}
+.project .eyebrow{color:var(--accent-on-dark)}
+.project .eyebrow::before{background:var(--accent-on-dark)}
+.project h2{max-width:22ch}
+.project .lead{color:var(--on-navy-muted);margin-top:16px;position:relative;z-index:1}
+.project .lead strong{color:#fff;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;position:relative;z-index:1}
+.step{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:20px;transition:background .18s ease,border-color .18s ease}
+.step:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24)}
+.step .num{display:flex;align-items:center;gap:9px;font-family:"Archivo",sans-serif;font-weight:800;color:var(--accent-on-dark);font-size:12px;letter-spacing:.14em;margin-bottom:12px}
+.step .num::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
+.step b{display:block;font-family:"Archivo",sans-serif;font-size:16px;letter-spacing:-.01em;margin-bottom:7px}
+.step p{color:var(--on-navy-muted);font-size:14px;line-height:1.58}
+.transfer{margin-top:32px;position:relative;z-index:1}
+.transfer h3{font-size:15.5px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+
+/* ---------- Compétences ---------- */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:27px;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.skill:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}
+.skill-head{display:flex;align-items:center;gap:14px;margin-bottom:9px}
+.skill-ico{width:45px;height:45px;border-radius:13px;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;flex:none}
+.skill>p{color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:16px}
+.skill ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skill li{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600}
+
+/* ---------- Parcours ---------- */
+.timeline{position:relative;margin-left:9px;padding-left:38px}
+.timeline::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(var(--accent) 0%,var(--line) 55%)}
+.job{position:relative;padding:0 0 22px}
+.job:last-child{padding-bottom:2px}
+.job::before{content:"";position:absolute;left:-38px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.job-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:27px 29px;box-shadow:var(--shadow-sm);transition:box-shadow .18s ease,border-color .18s ease}
+.job-card:hover{box-shadow:var(--shadow)}
+.job.current .job-card{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
+.job-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px 13px}
+.job-top h3{font-size:20.5px}
+.job-org{font-family:"Archivo",sans-serif;font-weight:700;font-size:16px;color:var(--accent-strong)}
+.job-when{margin-left:auto;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.job-where{display:flex;align-items:center;gap:7px;color:var(--faint);font-size:14px;font-weight:600;margin-top:7px}
+.job-where svg{flex:none}
+.job ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:15.5px;line-height:1.58}
+.job ul li{position:relative;padding-left:21px}
+.job ul li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.job ul b{color:var(--ink);font-weight:650}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent-strong);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- Formation ---------- */
+.tri{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:27px;box-shadow:var(--shadow-sm)}
+.panel h3{margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.panel h3 .skill-ico{width:40px;height:40px;border-radius:12px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.panel li:last-child{border-bottom:0;padding-bottom:0}
+.panel li b{display:block;font-weight:700;line-height:1.4}
+.panel li span{color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.tools span{background:var(--navy);color:#fff;border-radius:11px;padding:10px 15px;font-family:"Archivo",sans-serif;font-weight:700;font-size:14.5px;letter-spacing:-.01em}
+@media(prefers-color-scheme:dark){.tools span{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}}
+.panel .note{color:var(--muted);font-size:14.5px;line-height:1.6;margin-top:16px}
+.lang{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.lang em{font-style:normal;color:var(--muted);font-size:14px;white-space:nowrap}
+
+/* ---------- Contact ---------- */
+.contact{margin:84px 0 0;color:#fff;padding:72px 0 42px;background:radial-gradient(760px 420px at 96% -10%,rgba(64,116,170,.45) 0%,transparent 62%),linear-gradient(158deg,#0a1d31,var(--navy-2) 60%,var(--navy-3))}
+.contact .eyebrow{color:var(--accent-on-dark)}
+.contact .eyebrow::before{background:var(--accent-on-dark)}
+.contact h2{font-size:clamp(31px,4.8vw,47px);max-width:19ch}
+.contact .lead{color:var(--on-navy-muted);margin-top:16px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr 330px;gap:18px;margin-top:38px;align-items:stretch}
+.contact-card{display:flex;flex-direction:column;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius-lg);padding:28px;transition:background .18s ease,border-color .18s ease}
+.contact-card:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.26)}
+.contact-card small{display:block;color:var(--accent-on-dark);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;margin-bottom:11px}
+.contact-big{font-family:"Archivo",sans-serif;font-size:clamp(23px,3.3vw,31px);font-weight:800;letter-spacing:-.02em;text-decoration:none;word-break:break-all;line-height:1.22}
+.contact-big:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.contact-card p{color:var(--on-navy-muted);font-size:14.5px;line-height:1.6;margin-top:10px}
+.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.card-actions .btn{padding:13px 19px;font-size:14.5px;min-height:47px}
+.copy-btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:13px 19px;font-weight:700;font-size:14.5px;min-height:47px;transition:background .16s ease,border-color .16s ease}
+.copy-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.65)}
+.qr-card{text-align:center;align-items:center}
+.qr-frame{background:#fff;border-radius:18px;padding:13px;line-height:0;box-shadow:0 16px 36px rgba(0,0,0,.26)}
+.qr-frame img{width:min(238px,100%);height:auto;display:block}
+.qr-title{font-size:19px;line-height:1.32;margin-top:19px}
+.qr-card p{max-width:31ch}
+.qr-download{margin-top:auto;padding-top:0}
+.qr-card .btn{margin-top:20px}
+.foot{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;color:var(--on-navy-muted);font-size:14px}
+.foot b{color:#fff}
+.foot a{color:#fff;font-weight:600;text-decoration:none;padding:8px 0;display:inline-flex;min-height:38px;align-items:center}
+.foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.indeed-mention{display:inline-flex;max-width:100%;align-items:center;gap:10px;border:1px solid rgba(230,180,124,.45);background:rgba(255,255,255,.055);border-radius:999px;padding:8px 15px 8px 16px;font-size:13.5px;font-weight:600;color:var(--on-navy-muted);line-height:1;min-height:38px}
+.indeed-word{font-family:"Archivo",sans-serif;font-size:17px;font-weight:800;letter-spacing:-.035em;color:#fff}
+.indeed-sep{width:1px;height:16px;background:rgba(255,255,255,.22);flex:none}
+.indeed-status{display:inline-flex;align-items:center;gap:7px}
+.indeed-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-on-dark);flex:none}
+.print-btn{margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.42);color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;min-height:44px;transition:background .16s ease}
+.print-btn:hover{background:rgba(255,255,255,.1)}
+.print-note{display:none;margin-top:16px;color:#dbe7f2;font-size:14.5px;line-height:1.6;max-width:78ch}
+.print-note.show{display:block}
+
+/* Contenu toujours visible : aucune section masquée, avec ou sans script. */
+.reveal{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:42px}
+  .id-card{max-width:560px}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .steps{grid-template-columns:1fr 1fr}
+  .tri{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .qr-card{grid-column:1/-1;width:min(440px,100%);justify-self:center}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding-top:56px}
+  .hero{padding:48px 0 56px}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{flex:1 1 44%;padding:14px 14px;font-size:15px}
+  .hero-meta{gap:12px 26px}
+  .skills,.contact-grid,.steps{grid-template-columns:1fr}
+  .timeline{padding-left:30px;margin-left:5px}
+  .job::before{left:-30px}
+  .job-card{padding:23px 21px}
+  .job-when{margin-left:0}
+  .id-card{padding:25px 22px}
+  .contact{margin-top:64px;padding:56px 0 38px}
+  .print-btn{margin-left:0}
+  .brand{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  .nav,.hero-actions,.card-actions,.print-btn,.copy-btn,.qr-card .btn{display:none!important}
+  body{background:#fff;color:#111;font-size:12pt}
+  .wrap{max-width:none;padding:0}
+  .hero,.project,.contact{background:#fff!important;color:#111;padding:14px 0;box-shadow:none}
+  .hero::before,.project::after{display:none}
+  .hero h1 .dot,.eyebrow,.hero .eyebrow,.project .eyebrow,.contact .eyebrow,.job-org,.contact-card small{color:#8a5518!important}
+  .hero-role,.hero-role strong,.project .lead strong,.foot b{color:#111!important}
+  .tagline,.lead,.project .lead,.contact .lead,.hero-meta span,.step p,.contact-card p,.foot,.about-text,.job ul{color:#3d4a57!important}
+  .hero-meta{border-top-color:#ccc}
+  .hero-meta b{color:#111!important}
+  .id-card,.job-card,.panel,.skill,.facts,.step,.contact-card{box-shadow:none;border:1px solid #c9d2dc;background:#fff;color:#111;break-inside:avoid}
+  .axes li,.chips li{border-color:#bbb;color:#111;background:#fff}
+  .qr-card{break-inside:avoid}
+  .qr-frame{box-shadow:none;border:1px solid #ccc}
+  .qr-title{color:#111}
+  .contact-big{color:#111}
+  .indeed-mention{border-color:#bbb;background:#fff;color:#3d4a57}
+  .indeed-word{color:#111}
+  .indeed-sep{background:#ccc}
+  .tools span{background:#fff;color:#111;border:1px solid #bbb}
+  section{padding:22px 0 0}
+  .contact{margin-top:30px}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mono" aria-hidden="true">YL</span> Yohan Lemonnier</a>
+    <nav class="nav-links" aria-label="Sections du portfolio">
+      <a href="#apropos" data-nav="apropos">À propos</a>
+      <a href="#projet" data-nav="projet">Projet actuel</a>
+      <a href="#competences" data-nav="competences">Compétences</a>
+      <a href="#parcours" data-nav="parcours">Parcours</a>
+      <a href="#formation" data-nav="formation">Formation</a>
+    </nav>
+    <a class="nav-call" href="#contact">Contact</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Portfolio · Meaux / Villenoy, Seine-et-Marne</p>
+      <h1>Yohan<br>Lemonnier<span class="dot">.</span></h1>
+      <p class="hero-role"><strong>Management, relation client et service</strong> — un parcours de terrain, aujourd'hui tourné vers l'humain.</p>
+      <p class="tagline">Responsable d'établissement et commercial depuis 2019, je prépare ma reconversion vers le métier de brancardier : la même exigence de service, d'écoute et de travail en équipe, au plus près des personnes.</p>
+      <ul class="axes" aria-label="Trois axes du parcours">
+        <li>Management &amp; restauration</li>
+        <li>Commerce &amp; relation client</li>
+        <li>Projet brancardier / hospitalier</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="tel:+33699619422">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Appeler
+        </a>
+        <a class="btn btn-white" href="mailto:lemonnier210@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          E-mail
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/lemonnier210" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>Depuis 2019</b><span>Expérience de terrain</span></div>
+        <div><b>2 ouvertures</b><span>D'établissements</span></div>
+        <div><b>Permis B</b><span>Mobilité autonome</span></div>
+        <div><b>Bac STMG</b><span>Management &amp; gestion</span></div>
+      </div>
+    </div>
+
+    <aside class="id-card" aria-label="Coordonnées de Yohan Lemonnier">
+      <div class="id-top">
+        <div class="id-mono" aria-hidden="true">YL</div>
+        <div>
+          <h2>Yohan Lemonnier</h2>
+          <p>Responsable d'établissement · Commercial<br>En reconversion vers le secteur hospitalier</p>
+        </div>
+      </div>
+      <ul class="id-rows">
+        <li>
+          <span class="id-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><small>Localisation</small><span class="val">Meaux / Villenoy (77100 / 77124), Seine-et-Marne</span></div>
+        </li>
+        <li>
+          <span class="id-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <div><small>Téléphone</small><a href="tel:+33699619422">06 99 61 94 22</a></div>
+        </li>
+        <li>
+          <span class="id-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <div><small>E-mail</small><a href="mailto:lemonnier210@gmail.com">lemonnier210@gmail.com</a></div>
+        </li>
+        <li>
+          <span class="id-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <div><small>GitHub</small><a href="https://github.com/lemonnier210" target="_blank" rel="noopener">github.com/lemonnier210</a></div>
+        </li>
+      </ul>
+      <a class="btn" href="#contact">Me contacter</a>
+    </aside>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="apropos" class="reveal" aria-labelledby="apropos-title">
+    <div class="section-head">
+      <p class="eyebrow">À propos</p>
+      <h2 id="apropos-title">Le service, le terrain,<br>et le sens du contact</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="opening">Depuis 2019, je construis mon parcours au contact direct du public — <strong>chef de rang, responsable d'établissement, puis commercial</strong>.</p>
+        <p>En Guadeloupe, au Gosier comme à Jarry (Baie-Mahault), j'ai <strong>participé à l'ouverture de deux établissements</strong>, encadré des équipes, construit les plannings, tenu la caisse et les stocks, et fait vivre la relation client au quotidien, dans le respect des normes d'hygiène et de sécurité HACCP.</p>
+        <p>Ce parcours m'a forgé une ligne de conduite claire : <strong>écouter, organiser, décider</strong>. Négocier sans forcer, fidéliser par la qualité du service, gérer les imprévus sans perdre le cap — ce sont les réflexes que j'apporte dans chaque poste.</p>
+        <p>Aujourd'hui installé dans le secteur de <strong>Meaux / Villenoy</strong>, je mets cette polyvalence au service d'un nouveau projet : <strong>me reconvertir vers le métier de brancardier</strong>, un métier d'aide, de présence et de travail en équipe, au plus près des personnes.</p>
+      </div>
+      <div class="facts">
+        <h3>En bref</h3>
+        <ul>
+          <li><span><b>Responsable d'établissement</b> dans deux maisons, dont une ouverture</span></li>
+          <li><span><b>Chef de rang</b> en restauration, encadrement des commis</span></li>
+          <li><span><b>Commercial</b> : prospection, conseil et vente d'offres énergie, gaz et assurance</span></li>
+          <li><span><b>Hygiène et sécurité HACCP</b> appliquées au quotidien</span></li>
+          <li><span><b>Permis B</b> — basé à Meaux / Villenoy (77)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projet" class="reveal" aria-labelledby="projet-title">
+    <div class="project">
+      <p class="eyebrow">Projet actuel</p>
+      <h2 id="projet-title">Cap sur le métier de brancardier</h2>
+      <p class="lead">Je prépare ma reconversion vers le secteur hospitalier avec <strong>France Travail</strong>, dans le cadre du dispositif <strong>Activ'Projet</strong>. La formation de brancardier de la <strong>Croix-Rouge</strong> est la voie visée ; les métiers d'ambulancier et d'auxiliaire ambulancier sont également explorés, et une immersion en milieu professionnel (PMSMP) est en préparation pour valider le projet sur le terrain.</p>
+      <div class="steps">
+        <div class="step"><span class="num">ÉTAPE 01</span><b>Activ'Projet</b><p>Accompagnement France Travail pour construire et valider le projet de reconversion.</p></div>
+        <div class="step"><span class="num">ÉTAPE 02</span><b>Immersion PMSMP</b><p>Période de mise en situation en milieu professionnel, en préparation.</p></div>
+        <div class="step"><span class="num">ÉTAPE 03</span><b>Formation Croix-Rouge</b><p>Formation de brancardier visée, en lien avec les organismes concernés.</p></div>
+        <div class="step"><span class="num">AUSSI EXPLORÉ</span><b>Ambulancier</b><p>Les métiers d'ambulancier et d'auxiliaire ambulancier font aussi partie des pistes étudiées.</p></div>
+      </div>
+      <div class="transfer">
+        <h3>Ce que mon parcours apporte déjà à ce métier</h3>
+        <ul class="chips">
+          <li>Accueil et écoute</li><li>Travail en équipe</li><li>Gestion des imprévus</li>
+          <li>Hygiène et sécurité HACCP</li><li>Rigueur et respect des consignes</li>
+          <li>Encadrement</li><li>Relation avec le public</li><li>Adaptabilité</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences" class="reveal" aria-labelledby="competences-title">
+    <div class="section-head">
+      <p class="eyebrow">Compétences</p>
+      <h2 id="competences-title">Ce que je sais faire</h2>
+      <p class="lead">Quatre domaines éprouvés sur le terrain, transférables du commerce et de la restauration vers le secteur hospitalier.</p>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <div class="skill-head">
+          <span class="skill-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <h3>Management d'équipe</h3>
+        </div>
+        <p>Recruter, former et faire progresser une équipe, en gardant le service fluide même aux heures de pointe.</p>
+        <ul><li>Recrutement</li><li>Plannings</li><li>Formation des équipes</li><li>Supervision du service</li><li>Encadrement des commis</li></ul>
+      </div>
+      <div class="skill">
+        <div class="skill-head">
+          <span class="skill-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          <h3>Relation client</h3>
+        </div>
+        <p>Accueillir, écouter et désamorcer : transformer une réclamation en client fidèle, sans jamais hausser le ton.</p>
+        <ul><li>Accueil et écoute</li><li>Satisfaction client</li><li>Gestion des litiges</li><li>Fidélisation</li><li>Négociation</li></ul>
+      </div>
+      <div class="skill">
+        <div class="skill-head">
+          <span class="skill-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <h3>Vente &amp; commerce</h3>
+        </div>
+        <p>Comprendre le besoin avant de proposer : un conseil juste, une offre adaptée, un client qui revient.</p>
+        <ul><li>Prospection porte-à-porte et en agence</li><li>Découverte des besoins</li><li>Conseil et accompagnement</li><li>Actions commerciales</li><li>Orientation résultat</li></ul>
+      </div>
+      <div class="skill">
+        <div class="skill-head">
+          <span class="skill-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <h3>Organisation &amp; gestion</h3>
+        </div>
+        <p>Tenir un établissement au cordeau : caisse juste, stocks maîtrisés, normes respectées, coûts suivis.</p>
+        <ul><li>Ouverture / fermeture</li><li>Caisse et encaissement</li><li>Stocks et commandes</li><li>Relation fournisseurs</li><li>Suivi du chiffre d'affaires et des coûts</li><li>Archivage et gestion documentaire</li><li>Hygiène et sécurité HACCP</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours" class="reveal" aria-labelledby="parcours-title">
+    <div class="section-head">
+      <p class="eyebrow">Parcours</p>
+      <h2 id="parcours-title">Expériences professionnelles</h2>
+      <p class="lead">De la salle au management, puis à la vente : un parcours de terrain, toujours au contact des gens.</p>
+    </div>
+    <div class="timeline">
+
+      <article class="job current">
+        <div class="job-card">
+          <div class="job-top">
+            <h3>Commercial</h3><span class="job-org">Alpha Marketing</span>
+            <span class="badge">Plus récente</span>
+            <span class="job-when">Serris</span>
+          </div>
+          <p class="job-where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Serris, Seine-et-Marne</p>
+          <ul>
+            <li><b>Prospecter et vendre</b> en porte-à-porte et en agence</li>
+            <li><b>Commercialiser</b> des offres énergie, gaz et assurance</li>
+            <li><b>Conseiller et accompagner</b> le client, de la découverte des besoins à la signature</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-card">
+          <div class="job-top">
+            <h3>Responsable d'établissement</h3><span class="job-org">Le Neo Club</span>
+            <span class="job-when">2024 — 2026</span>
+          </div>
+          <p class="job-where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Jarry, Baie-Mahault (Guadeloupe)</p>
+          <ul>
+            <li><b>Piloter l'établissement</b> au quotidien : ouverture, fermeture, organisation du service</li>
+            <li><b>Manager l'équipe</b> : recrutement, plannings, formation, supervision</li>
+            <li><b>Suivre les indicateurs</b> : chiffre d'affaires, stocks et coûts</li>
+            <li><b>Garantir la qualité de service</b> : satisfaction client, gestion des litiges, fidélisation</li>
+            <li><b>Faire respecter</b> les normes d'hygiène et de sécurité (HACCP)</li>
+            <li><b>Déployer</b> des actions commerciales</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-card">
+          <div class="job-top">
+            <h3>Chef de rang</h3><span class="job-org">Mezzo Mezzo</span>
+            <span class="job-when">2023 — 2024</span>
+          </div>
+          <p class="job-where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Jarry, Baie-Mahault (Guadeloupe)</p>
+          <ul>
+            <li><b>Gérer un rang</b> de bout en bout : accueil, prise de commande, service</li>
+            <li><b>Coordonner</b> avec la cuisine et encadrer les commis</li>
+            <li><b>Entretenir la relation client</b> et traiter les réclamations</li>
+            <li><b>Assurer</b> l'encaissement et la mise en place de la salle</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-card">
+          <div class="job-top">
+            <h3>Responsable d'établissement</h3><span class="job-org">Le Mojo</span>
+            <span class="job-when">2022 — 2023</span>
+          </div>
+          <p class="job-where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Le Gosier (Guadeloupe)</p>
+          <ul>
+            <li><b>Participer à l'ouverture</b> d'un nouvel établissement</li>
+            <li><b>Gérer la clientèle</b> et manager le personnel, plannings inclus</li>
+            <li><b>Assurer</b> les ouvertures, les fermetures et la tenue de la caisse</li>
+            <li><b>Construire</b> des plans d'action et suivre les objectifs</li>
+            <li><b>Passer les commandes</b> et entretenir la relation fournisseurs</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-card">
+          <div class="job-top">
+            <h3>Chef de rang / Serveur</h3><span class="job-org">Blueberry 5</span>
+            <span class="job-when">2019 — 2022</span>
+          </div>
+          <p class="job-where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Le Gosier (Guadeloupe)</p>
+          <ul>
+            <li><b>Participer à l'ouverture</b> de l'établissement</li>
+            <li><b>Gérer la clientèle</b> et manager le personnel, plannings inclus</li>
+            <li><b>Assurer</b> les ouvertures, les fermetures et la tenue de la caisse</li>
+            <li><b>Construire</b> des plans d'action et suivre les objectifs</li>
+            <li><b>Passer les commandes</b> et entretenir la relation fournisseurs</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-card">
+          <div class="job-top">
+            <h3>Archivage et gestion documentaire</h3><span class="job-org">Entreprise de nettoyage</span>
+            <span class="job-when">2019</span>
+          </div>
+          <p class="job-where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Guadeloupe</p>
+          <ul>
+            <li><b>Classer et organiser</b> les dossiers pour en faciliter la consultation et le suivi</li>
+            <li><b>Numériser les documents</b> administratifs avec méthode et rigueur</li>
+            <li><b>Assurer la gestion et le suivi</b> des dossiers, dans le respect des procédures</li>
+            <li><b>Fiabilité et sens de l'organisation</b> : des qualités directement transférables au secteur hospitalier</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="formation" class="reveal" aria-labelledby="formation-title">
+    <div class="section-head">
+      <p class="eyebrow">Formation &amp; outils</p>
+      <h2 id="formation-title">Formation, logiciels, langues</h2>
+    </div>
+    <div class="tri">
+      <div class="panel">
+        <h3><span class="skill-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5M22 10v6"/></svg></span>Formation</h3>
+        <ul>
+          <li><b>Formation en management</b><span>Encadrement et gestion d'établissement</span></li>
+          <li><b>Bac général technologique STMG</b><span>Sciences et technologies du management et de la gestion</span></li>
+          <li><b>Permis B</b><span>Mobilité autonome</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><span class="skill-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Logiciels</h3>
+        <div class="tools"><span>Canva</span><span>Excel</span><span>Word</span><span>PowerPoint</span></div>
+        <p class="note">Documents, tableaux de suivi, présentations et supports visuels du quotidien.</p>
+      </div>
+      <div class="panel">
+        <h3><span class="skill-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Langues</h3>
+        <ul>
+          <li class="lang"><b>Français</b><em>Langue native</em></li>
+          <li class="lang"><b>Anglais</b><em>Intermédiaire</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Parlons de votre besoin, ou de mon projet.</h2>
+    <p class="lead">Un poste en management, en relation client, une immersion à proposer dans le secteur hospitalier ? Le plus simple : un appel ou un e-mail.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <small>Téléphone</small>
+        <a class="contact-big" href="tel:+33699619422">06 99 61 94 22</a>
+        <p>Appel direct, depuis un mobile ou un ordinateur.</p>
+        <div class="card-actions">
+          <a class="btn btn-accent" href="tel:+33699619422">Appeler maintenant</a>
+          <button class="copy-btn" type="button" data-copy="06 99 61 94 22">Copier le numéro</button>
+        </div>
+      </div>
+      <div class="contact-card">
+        <small>E-mail</small>
+        <a class="contact-big" href="mailto:lemonnier210@gmail.com">lemonnier210@gmail.com</a>
+        <p>Réponse dès que possible, CV détaillé sur demande.</p>
+        <div class="card-actions">
+          <a class="btn btn-white" href="mailto:lemonnier210@gmail.com">Écrire un e-mail</a>
+          <button class="copy-btn" type="button" data-copy="lemonnier210@gmail.com">Copier l'adresse</button>
+        </div>
+      </div>
+      <div class="contact-card qr-card">
+        <small>Carte de contact</small>
+        <div class="qr-frame">
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjQiIGhlaWdodD0iOTI0IiBjbGFzcz0iY29udGFjdC1xciI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxMikiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoNzd2NzdoLTc3eiIvPjxwYXRoIGNsYXNzPSJxci1saW5lIiBzdHJva2U9IiMwZTIyMzgiIGQ9Ik00IDQuNWg3bTQgMGgxbTIgMGgzbTIgMGgxbTEgMGgxbTIgMGgzbTMgMGgxbTEgMGgxbTIgMGgxbTMgMGgxbTMgMGgxbTEgMGgybTEgMGgxbTEgMGg0bTEgMGgxbTIgMGgzbTEgMGg3bS02OSAxaDFtNSAwaDFtMSAwaDFtMiAwaDJtMSAwaDVtMSAwaDNtNSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDJtMSAwaDNtNiAwaDFtNSAwaDFtLTY5IDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0yIDBoNG0yIDBoMW0xIDBoMm0yIDBoM200IDBoMm0xIDBoMW0yIDBoMm00IDBoMm0xIDBoM20zIDBoMW0xIDBoM20xIDBoMW0tNjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTMgMGgzbTEgMGgzbTMgMGgxbTIgMGgxbTEgMGgybTEgMGgybTEgMGg0bTEgMGgybTEgMGgybTEgMGg1bTEgMGgxbTUgMGgxbTIgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS02OSAxaDFtMSAwaDNtMSAwaDFtMyAwaDFtMiAwaDJtMyAwaDFtMSAwaDJtMyAwaDFtMSAwaDFtMSAwaDJtMSAwaDVtMiAwaDFtMSAwaDJtMSAwaDJtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDRtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTY5IDFoMW01IDBoMW0yIDBoMW0yIDBoMm00IDBoNG0yIDBoM20yIDBoMm0xIDBoMW0zIDBoMW0xIDBoMm0xIDBoM20yIDBoM20xIDBoMW02IDBoMm0zIDBoMW01IDBoMW0tNjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS02MSAxaDNtMyAwaDdtMiAwaDJtMSAwaDFtMSAwaDFtMiAwaDJtMyAwaDJtMSAwaDFtMiAwaDRtMyAwaDFtMSAwaDFtMSAwaDVtMSAwaDJtLTYxIDFoMW01IDBoMW0xIDBoMm00IDBoMm0xIDBoMm0xIDBoMm0yIDBoN20xIDBoNW0xIDBoMW0yIDBoMm0xIDBoM20xIDBoMW0xIDBoMm00IDBoMW0xIDBoNW0yIDBoM20tNjggMWgybTEgMGgxbTQgMGgxbTEgMGg1bTMgMGgybTEgMGg0bTEgMGgxbTIgMGgybTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTEgMGgybTEgMGgybTIgMGgybTIgMGgybTEgMGgxbS02OCAxaDFtMSAwaDJtMSAwaDRtMiAwaDFtNiAwaDFtOCAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDJtMiAwaDJtMyAwaDZtNSAwaDFtMyAwaDJtLTYxIDFoNG02IDBoMm0xIDBoMW0xIDBoMm0yIDBoNG00IDBoMW0yIDBoM20yIDBoMW0xIDBoMW0xIDBoNG0yIDBoMm0yIDBoMW0yIDBoOG0xIDBoMm0xIDBoM20tNjkgMWgxbTIgMGgybTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgybTEgMGgybTIgMGg1bTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgzbTQgMGgxbTIgMGgzbTEgMGgzbTIgMGgybTQgMGgxbTEgMGgxbS02OSAxaDFtMiAwaDFtNiAwaDJtMyAwaDFtMSAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMyAwaDFtMSAwaDNtMiAwaDJtMSAwaDJtNSAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMiAwaDJtMSAwaDFtMSAwaDJtLTY4IDFoMm0yIDBoNG0xIDBoMm0xIDBoNG0yIDBoMW0xIDBoMW0zIDBoM20xIDBoOG0yIDBoMW04IDBoNG0zIDBoMm0xIDBoMW0zIDBoM20zIDBoMW0tNjQgMWgybTQgMGgzbTEgMGgxbTQgMGgxbTEgMGg4bTEgMGgxbTEgMGgxbTMgMGgxbTEgMGgxbTMgMGgxbTIgMGgzbTEgMGgzbTEgMGg4bTEgMGgybTIgMGgybS02OCAxaDFtMiAwaDJtMSAwaDNtMSAwaDJtMSAwaDNtMSAwaDZtMSAwaDJtMyAwaDFtMiAwaDFtMyAwaDJtMiAwaDFtNCAwaDFtMSAwaDJtMSAwaDJtNSAwaDFtMiAwaDJtMiAwaDFtMSAwaDJtLTY3IDFoMW01IDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0yIDBoNG0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoMm0zIDBoMW0xIDBoM20yIDBoMW0xIDBoNG0xIDBoMm0xIDBoMm0xIDBoMW0zIDBoMm0xIDBoMW0tNjggMWgxbTEgMGgybTEgMGg0bTIgMGgybTEgMGgxbTIgMGgybTEgMGgxbTIgMGgxbTMgMGgxbTIgMGgxbTEgMGgzbTMgMGg3bTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg0bTEgMGgybTEgMGg0bTEgMGgxbS02OCAxaDFtMiAwaDFtMSAwaDFtNCAwaDNtMSAwaDFtMSAwaDFtMiAwaDNtMiAwaDJtMSAwaDFtMSAwaDJtMSAwaDNtMSAwaDFtNSAwaDFtMSAwaDFtNCAwaDFtMSAwaDNtMiAwaDJtMSAwaDNtMiAwaDJtMiAwaDFtLTY5IDFoMm0zIDBoM20yIDBoMW0yIDBoMW0xIDBoNG0xIDBoMW0zIDBoN20yIDBoMW0yIDBoM20xIDBoMm0xIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW00IDBoM20zIDBoMW0yIDBoMm0tNjYgMWgybTEgMGgxbTEgMGgybTEgMGgybTMgMGgxbTIgMGgxbTUgMGgybTEgMGgxbTIgMGg2bTIgMGgxbTMgMGgxbTMgMGgxbTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGg0bTIgMGgybS02OCAxaDFtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMyAwaDJtMiAwaDNtMiAwaDFtMiAwaDRtMSAwaDJtMSAwaDFtNCAwaDFtMiAwaDFtNCAwaDFtNSAwaDJtNCAwaDJtMSAwaDFtMiAwaDFtMSAwaDFtLTY4IDFoMW0yIDBoMW01IDBoMm0xIDBoM20yIDBoMW0zIDBoMW0xIDBoMm0xIDBoMW01IDBoMm0xIDBoMm0yIDBoNm0zIDBoMW0xIDBoNG0yIDBoMW0xIDBoM200IDBoM20tNjkgMWgxbTQgMGg0bTEgMGgxbTEgMGgxbTIgMGgzbTEgMGgxbTQgMGgxbTMgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTIgMGgxbTIgMGgxbTIgMGgxbTIgMGgxbTEgMGgybTIgMGg0bTEgMGgzbTEgMGgzbS02OSAxaDFtMyAwaDJtMSAwaDFtNCAwaDFtMiAwaDNtMSAwaDFtMSAwaDNtMiAwaDJtMSAwaDNtMyAwaDhtMiAwaDNtMyAwaDJtMSAwaDFtMSAwaDJtNCAwaDJtMSAwaDNtLTY4IDFoMW0yIDBoMm0xIDBoNG00IDBoNG00IDBoMW0zIDBoMm0yIDBoMW0xIDBoMm0zIDBoM20yIDBoMm00IDBoMW0xIDBoMm0xIDBoMm02IDBoMW02IDBoMW0tNjkgMWgxbTIgMGgybTIgMGgzbTUgMGgybTQgMGgybTEgMGgybTEgMGgybTEgMGgxbTUgMGgzbTEgMGgzbTEgMGg2bTEgMGgxbTIgMGgxMG0xIDBoMm0tNjYgMWgxbTEgMGg0bTIgMGgybTEgMGgzbTEgMGgxbTMgMGgzbTEgMGgxbTIgMGgybTEgMGg3bTIgMGgxbTIgMGg1bTMgMGgybTEgMGgxbTEgMGgxbTEgMGg0bTIgMGg1bS02OCAxaDRtMSAwaDFtNCAwaDJtMSAwaDRtMyAwaDFtMyAwaDVtMSAwaDFtNiAwaDJtMSAwaDNtMSAwaDFtMiAwaDRtMSAwaDFtMiAwaDNtMyAwaDFtMSAwaDRtLTY3IDFoMW0zIDBoMW0xIDBoMW0xIDBoMm00IDBoMW0xIDBoMm0zIDBoMm0yIDBoM20zIDBoNG0zIDBoNG00IDBoMW0xIDBoM20xIDBoMW0zIDBoMW0yIDBoMm0xIDBoM20xIDBoMW0xIDBoMW0tNjkgMWgzbTEgMGgxbTcgMGgzbTEgMGgybTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgybTMgMGgybTEgMGgxbTUgMGgzbTEgMGgybTEgMGgybTIgMGgybTEgMGgybTEgMGgxbTEgMGgybTMgMGgzbTEgMGgxbS02OSAxaDNtMSAwaDZtMSAwaDFtMiAwaDFtMSAwaDdtMSAwaDRtMSAwaDFtMiAwaDhtNCAwaDFtMSAwaDNtMiAwaDFtMyAwaDFtMSAwaDhtMSAwaDFtMSAwaDFtLTY5IDFoM20xIDBoMW0zIDBoMm0yIDBoM20yIDBoM20xIDBoM20zIDBoMW0yIDBoM20zIDBoMm0xIDBoMW00IDBoMW0xIDBoMW0xIDBoMW0yIDBoMW01IDBoMW0yIDBoMW0zIDBoNW0tNjggMWg0bTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGgybTUgMGgxbTIgMGg3bTEgMGgxbTEgMGgybTMgMGgybTIgMGg0bTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbS02NSAxaDFtMyAwaDFtMyAwaDNtNSAwaDNtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDJtMyAwaDFtMyAwaDJtMSAwaDFtMSAwaDNtMSAwaDJtMSAwaDJtMiAwaDRtMSAwaDFtMiAwaDFtMyAwaDRtLTY3IDFoOW0yIDBoMm00IDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoN20xIDBoM20xIDBoMW0xIDBoMW0zIDBoM20xIDBoMW0xIDBoMm0zIDBoNW0xIDBoM20tNjkgMWgxbTEgMGgzbTIgMGgxbTEgMGgxbTMgMGgxbTEgMGgybTQgMGgxbTIgMGgxbTQgMGgzbTIgMGgzbTMgMGgybTIgMGgzbTIgMGgybTIgMGgxbTIgMGgybTIgMGgzbTIgMGgybS02NyAxaDFtMiAwaDFtMiAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDVtMyAwaDNtMyAwaDFtMSAwaDFtNCAwaDJtNCAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMiAwaDJtMSAwaDFtNSAwaDFtMSAwaDFtMSAwaDFtLTY4IDFoMm0xIDBoM20xIDBoM20xIDBoMW0yIDBoMm0xIDBoNG0yIDBoNG0xIDBoMW0xIDBoMm02IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoM20xIDBoM20yIDBoNG0yIDBoMm0tNjggMWgxbTEgMGgybTEgMGgxbTEgMGgybTEgMGg1bTEgMGgxbTMgMGgxbTMgMGg0bTcgMGg0bTIgMGgzbTQgMGgybTQgMGg0bTEgMGgxbTIgMGgxbTIgMGgxbTEgMGgxbS02NiAxaDNtNiAwaDFtMSAwaDFtNSAwaDJtMSAwaDFtMSAwaDJtNSAwaDJtMiAwaDFtMiAwaDFtMSAwaDFtMiAwaDFtNSAwaDFtMiAwaDFtMyAwaDNtMiAwaDZtLTY1IDFoMW0xIDBoNG0xIDBoMm0xIDBoMm0yIDBoMW0xIDBoM20xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0yIDBoMW0zIDBoMW0xIDBoMW0xIDBoMW0zIDBoMm0xIDBoMW0xIDBoM20tNjMgMWgzbTMgMGgybTEgMGgzbTEgMGgxbTEgMGgxbTIgMGgxbTIgMGgxbTQgMGgybTMgMGgxbTMgMGgybTIgMGgybTMgMGgxbTEgMGgzbTQgMGgzbTYgMGgybTEgMGgxbS02NyAxaDJtMSAwaDFtMSAwaDJtMiAwaDFtMSAwaDJtNSAwaDRtMiAwaDNtMiAwaDFtNSAwaDJtMSAwaDNtNCAwaDRtMSAwaDFtMSAwaDFtMyAwaDVtMiAwaDNtMSAwaDFtLTY4IDFoMm0zIDBoMW00IDBoM20xIDBoMW0xIDBoMW0xIDBoMm0yIDBoMW00IDBoNG0zIDBoMW0xIDBoMm0yIDBoMm0xIDBoMW0zIDBoMW0xIDBoMW0zIDBoMW0xIDBoMW0yIDBoMm00IDBoM20xIDBoMW0tNjggMWgxbTEgMGgxbTEgMGgybTEgMGgybTMgMGgxbTEgMGgybTIgMGgxbTEgMGgybTEgMGgybTEgMGgxbTIgMGgybTEgMGgxbTEgMGg1bTIgMGgxbTIgMGgxbTEgMGgzbTIgMGgxbTQgMGgxbTMgMGgybTEgMGgxbTIgMGgxbS02OCAxaDFtMyAwaDJtNiAwaDFtMSAwaDNtMSAwaDRtMSAwaDVtMSAwaDFtMSAwaDNtMiAwaDJtMSAwaDFtMiAwaDFtMSAwaDFtMyAwaDFtMiAwaDRtMSAwaDFtMiAwaDFtMSAwaDNtMSAwaDFtMSAwaDJtLTY4IDFoMW0xIDBoMm0xIDBoMm0yIDBoM20zIDBoMm0zIDBoMW0xIDBoMW0xIDBoNW0zIDBoNm0xIDBoMW0yIDBoMm02IDBoMm0zIDBoMW0xIDBoM20xIDBoMW0xIDBoMm0yIDBoMW0tNjkgMWgybTUgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTIgMGgxbTEgMGgybTIgMGgybTMgMGgybTIgMGgybTEgMGgybTMgMGgxbTIgMGgxbTIgMGgxbTMgMGgxbTEgMGgxbTEgMGgybTMgMGgxbTIgMGgxbTIgMGgzbS02OCAxaDFtMiAwaDFtMiAwaDJtMSAwaDFtNCAwaDFtMSAwaDFtMiAwaDNtMSAwaDJtMSAwaDNtMSAwaDJtMSAwaDFtMSAwaDRtNCAwaDFtMyAwaDRtNCAwaDFtNCAwaDJtMSAwaDNtLTY0IDFoM201IDBoMm0xIDBoMW0yIDBoM20xIDBoMW0xIDBoMW00IDBoM20yIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoNG0yIDBoNW0xIDBoMW0xIDBoMm0xIDBoNG0xIDBoMW0tNjYgMWgxbTMgMGgybTQgMGgxbTIgMGgybTIgMGgzbTIgMGgxbTIgMGgxbTYgMGgybTMgMGgybTIgMGgybTEgMGgxbTEgMGgybTEgMGgxbTQgMGgybTEgMGgxbTIgMGgxbTEgMGgybTEgMGgybS02NyAxaDFtMSAwaDFtMyAwaDFtMSAwaDJtMSAwaDFtNCAwaDJtMiAwaDFtMSAwaDFtMyAwaDJtMiAwaDFtMiAwaDhtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDJtMiAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtLTY4IDFoN20xIDBoMW00IDBoMW0yIDBoM20yIDBoMm0xIDBoNG0xIDBoMm0yIDBoMTVtMyAwaDJtMyAwaDFtMSAwaDNtNCAwaDFtLTY0IDFoMm00IDBoMm0xIDBoMW0zIDBoM204IDBoMW0yIDBoM20xIDBoMW0xIDBoMW0yIDBoMW0yIDBoMm0zIDBoM20xIDBoMm0xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMW0zIDBoMW0xIDBoMW0tNjkgMWgxbTQgMGgzbTUgMGgxbTEgMGgybTMgMGgxbTIgMGgxbTEgMGgybTEgMGgybTUgMGgxbTMgMGgxbTIgMGgxbTMgMGgybTIgMGgybTEgMGgybTIgMGgybTIgMGgzbTEgMGgzbS02OCAxaDRtMSAwaDFtMiAwaDJtMyAwaDRtMiAwaDNtMSAwaDJtMSAwaDJtMiAwaDFtMiAwaDJtMSAwaDJtMSAwaDNtNCAwaDFtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDFtMSAwaDJtMyAwaDFtMSAwaDFtMSAwaDFtLTY5IDFoMW0xIDBoMW0xIDBoM20yIDBoM20xIDBoMW0zIDBoM20xIDBoMm00IDBoMm0xIDBoMW0xIDBoMm0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW0yIDBoMm0zIDBoM20xIDBoMm0yIDBoNG0yIDBoMm0tNjkgMWgxbTYgMGgxbTIgMGgxbTEgMGgzbTEgMGgzbTIgMGgxbTEgMGgxbTMgMGgxbTQgMGg2bTMgMGgzbTEgMGgxbTEgMGgzbTEgMGgxbTEgMGgybTIgMGgxbTggMGgxbS02NyAxaDFtMiAwaDJtMSAwaDNtMSAwaDJtMSAwaDJtMSAwaDNtMSAwaDJtMyAwaDEzbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTEgMGg3bTEgMGgxbS02MSAxaDRtMiAwaDRtOSAwaDFtMiAwaDNtMyAwaDNtNiAwaDNtMSAwaDFtMSAwaDJtMSAwaDdtMyAwaDNtMSAwaDFtLTY5IDFoN20zIDBoMm0xIDBoMm0yIDBoMm0xIDBoNG0yIDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoM20yIDBoMW0xIDBoMW02IDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoMm0xIDBoMm0tNjkgMWgxbTUgMGgxbTIgMGgzbTMgMGgxbTEgMGgxbTQgMGgxbTEgMGgxbTIgMGgybTIgMGgybTMgMGgzbTEgMGg3bTMgMGgxbTMgMGgxbTEgMGgzbTEgMGgxbTMgMGgxbTEgMGgxbS02NyAxaDFtMSAwaDNtMSAwaDFtMyAwaDZtMSAwaDFtNCAwaDJtNCAwaDJtMiAwaDVtMyAwaDJtNCAwaDFtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDVtMiAwaDFtLTY4IDFoMW0xIDBoM20xIDBoMW0zIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0yIDBoMW0xIDBoMm0xIDBoMm0yIDBoMW01IDBoMW0xIDBoMm0xIDBoMW0xIDBoMW00IDBoMm0yIDBoNG0xIDBoMW0yIDBoNG0tNjggMWgxbTEgMGgzbTEgMGgxbTcgMGgxbTIgMGgybTEgMGgybTIgMGgxbTEgMGgybTEgMGgybTEgMGgybTIgMGgxbTEgMGg0bTEgMGg2bTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbTIgMGg0bTEgMGgzbS02OSAxaDFtNSAwaDFtMiAwaDRtMSAwaDVtMiAwaDNtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMiAwaDJtMSAwaDFtMSAwaDNtNSAwaDFtMSAwaDJtMSAwaDFtMiAwaDFtMyAwaDFtMSAwaDJtMiAwaDJtLTY5IDFoN20xIDBoMW0yIDBoMW0xIDBoMW0xIDBoNG0zIDBoMm0yIDBoMW0zIDBoMm0xIDBoMW05IDBoM20xIDBoM20xIDBoMW0xIDBoMW0xIDBoOG0yIDBoMyIvPjwvZz48L3N2Zz4K" width="924" height="924" alt="QR code de la carte de contact de Yohan Lemonnier">
+        </div>
+        <h3 class="qr-title">Scannez pour enregistrer mon contact</h3>
+        <p>Nom, téléphone, e-mail, localisation et GitHub s'ajoutent directement à votre répertoire.</p>
+        <a class="btn btn-accent" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjQiIGhlaWdodD0iOTI0IiBjbGFzcz0iY29udGFjdC1xciI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxMikiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoNzd2NzdoLTc3eiIvPjxwYXRoIGNsYXNzPSJxci1saW5lIiBzdHJva2U9IiMwZTIyMzgiIGQ9Ik00IDQuNWg3bTQgMGgxbTIgMGgzbTIgMGgxbTEgMGgxbTIgMGgzbTMgMGgxbTEgMGgxbTIgMGgxbTMgMGgxbTMgMGgxbTEgMGgybTEgMGgxbTEgMGg0bTEgMGgxbTIgMGgzbTEgMGg3bS02OSAxaDFtNSAwaDFtMSAwaDFtMiAwaDJtMSAwaDVtMSAwaDNtNSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDJtMSAwaDNtNiAwaDFtNSAwaDFtLTY5IDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0yIDBoNG0yIDBoMW0xIDBoMm0yIDBoM200IDBoMm0xIDBoMW0yIDBoMm00IDBoMm0xIDBoM20zIDBoMW0xIDBoM20xIDBoMW0tNjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTMgMGgzbTEgMGgzbTMgMGgxbTIgMGgxbTEgMGgybTEgMGgybTEgMGg0bTEgMGgybTEgMGgybTEgMGg1bTEgMGgxbTUgMGgxbTIgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS02OSAxaDFtMSAwaDNtMSAwaDFtMyAwaDFtMiAwaDJtMyAwaDFtMSAwaDJtMyAwaDFtMSAwaDFtMSAwaDJtMSAwaDVtMiAwaDFtMSAwaDJtMSAwaDJtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDRtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTY5IDFoMW01IDBoMW0yIDBoMW0yIDBoMm00IDBoNG0yIDBoM20yIDBoMm0xIDBoMW0zIDBoMW0xIDBoMm0xIDBoM20yIDBoM20xIDBoMW02IDBoMm0zIDBoMW01IDBoMW0tNjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS02MSAxaDNtMyAwaDdtMiAwaDJtMSAwaDFtMSAwaDFtMiAwaDJtMyAwaDJtMSAwaDFtMiAwaDRtMyAwaDFtMSAwaDFtMSAwaDVtMSAwaDJtLTYxIDFoMW01IDBoMW0xIDBoMm00IDBoMm0xIDBoMm0xIDBoMm0yIDBoN20xIDBoNW0xIDBoMW0yIDBoMm0xIDBoM20xIDBoMW0xIDBoMm00IDBoMW0xIDBoNW0yIDBoM20tNjggMWgybTEgMGgxbTQgMGgxbTEgMGg1bTMgMGgybTEgMGg0bTEgMGgxbTIgMGgybTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTEgMGgybTEgMGgybTIgMGgybTIgMGgybTEgMGgxbS02OCAxaDFtMSAwaDJtMSAwaDRtMiAwaDFtNiAwaDFtOCAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDJtMiAwaDJtMyAwaDZtNSAwaDFtMyAwaDJtLTYxIDFoNG02IDBoMm0xIDBoMW0xIDBoMm0yIDBoNG00IDBoMW0yIDBoM20yIDBoMW0xIDBoMW0xIDBoNG0yIDBoMm0yIDBoMW0yIDBoOG0xIDBoMm0xIDBoM20tNjkgMWgxbTIgMGgybTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgybTEgMGgybTIgMGg1bTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgzbTQgMGgxbTIgMGgzbTEgMGgzbTIgMGgybTQgMGgxbTEgMGgxbS02OSAxaDFtMiAwaDFtNiAwaDJtMyAwaDFtMSAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMyAwaDFtMSAwaDNtMiAwaDJtMSAwaDJtNSAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMiAwaDJtMSAwaDFtMSAwaDJtLTY4IDFoMm0yIDBoNG0xIDBoMm0xIDBoNG0yIDBoMW0xIDBoMW0zIDBoM20xIDBoOG0yIDBoMW04IDBoNG0zIDBoMm0xIDBoMW0zIDBoM20zIDBoMW0tNjQgMWgybTQgMGgzbTEgMGgxbTQgMGgxbTEgMGg4bTEgMGgxbTEgMGgxbTMgMGgxbTEgMGgxbTMgMGgxbTIgMGgzbTEgMGgzbTEgMGg4bTEgMGgybTIgMGgybS02OCAxaDFtMiAwaDJtMSAwaDNtMSAwaDJtMSAwaDNtMSAwaDZtMSAwaDJtMyAwaDFtMiAwaDFtMyAwaDJtMiAwaDFtNCAwaDFtMSAwaDJtMSAwaDJtNSAwaDFtMiAwaDJtMiAwaDFtMSAwaDJtLTY3IDFoMW01IDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0yIDBoNG0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoMm0zIDBoMW0xIDBoM20yIDBoMW0xIDBoNG0xIDBoMm0xIDBoMm0xIDBoMW0zIDBoMm0xIDBoMW0tNjggMWgxbTEgMGgybTEgMGg0bTIgMGgybTEgMGgxbTIgMGgybTEgMGgxbTIgMGgxbTMgMGgxbTIgMGgxbTEgMGgzbTMgMGg3bTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg0bTEgMGgybTEgMGg0bTEgMGgxbS02OCAxaDFtMiAwaDFtMSAwaDFtNCAwaDNtMSAwaDFtMSAwaDFtMiAwaDNtMiAwaDJtMSAwaDFtMSAwaDJtMSAwaDNtMSAwaDFtNSAwaDFtMSAwaDFtNCAwaDFtMSAwaDNtMiAwaDJtMSAwaDNtMiAwaDJtMiAwaDFtLTY5IDFoMm0zIDBoM20yIDBoMW0yIDBoMW0xIDBoNG0xIDBoMW0zIDBoN20yIDBoMW0yIDBoM20xIDBoMm0xIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW00IDBoM20zIDBoMW0yIDBoMm0tNjYgMWgybTEgMGgxbTEgMGgybTEgMGgybTMgMGgxbTIgMGgxbTUgMGgybTEgMGgxbTIgMGg2bTIgMGgxbTMgMGgxbTMgMGgxbTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGg0bTIgMGgybS02OCAxaDFtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMyAwaDJtMiAwaDNtMiAwaDFtMiAwaDRtMSAwaDJtMSAwaDFtNCAwaDFtMiAwaDFtNCAwaDFtNSAwaDJtNCAwaDJtMSAwaDFtMiAwaDFtMSAwaDFtLTY4IDFoMW0yIDBoMW01IDBoMm0xIDBoM20yIDBoMW0zIDBoMW0xIDBoMm0xIDBoMW01IDBoMm0xIDBoMm0yIDBoNm0zIDBoMW0xIDBoNG0yIDBoMW0xIDBoM200IDBoM20tNjkgMWgxbTQgMGg0bTEgMGgxbTEgMGgxbTIgMGgzbTEgMGgxbTQgMGgxbTMgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTIgMGgxbTIgMGgxbTIgMGgxbTIgMGgxbTEgMGgybTIgMGg0bTEgMGgzbTEgMGgzbS02OSAxaDFtMyAwaDJtMSAwaDFtNCAwaDFtMiAwaDNtMSAwaDFtMSAwaDNtMiAwaDJtMSAwaDNtMyAwaDhtMiAwaDNtMyAwaDJtMSAwaDFtMSAwaDJtNCAwaDJtMSAwaDNtLTY4IDFoMW0yIDBoMm0xIDBoNG00IDBoNG00IDBoMW0zIDBoMm0yIDBoMW0xIDBoMm0zIDBoM20yIDBoMm00IDBoMW0xIDBoMm0xIDBoMm02IDBoMW02IDBoMW0tNjkgMWgxbTIgMGgybTIgMGgzbTUgMGgybTQgMGgybTEgMGgybTEgMGgybTEgMGgxbTUgMGgzbTEgMGgzbTEgMGg2bTEgMGgxbTIgMGgxMG0xIDBoMm0tNjYgMWgxbTEgMGg0bTIgMGgybTEgMGgzbTEgMGgxbTMgMGgzbTEgMGgxbTIgMGgybTEgMGg3bTIgMGgxbTIgMGg1bTMgMGgybTEgMGgxbTEgMGgxbTEgMGg0bTIgMGg1bS02OCAxaDRtMSAwaDFtNCAwaDJtMSAwaDRtMyAwaDFtMyAwaDVtMSAwaDFtNiAwaDJtMSAwaDNtMSAwaDFtMiAwaDRtMSAwaDFtMiAwaDNtMyAwaDFtMSAwaDRtLTY3IDFoMW0zIDBoMW0xIDBoMW0xIDBoMm00IDBoMW0xIDBoMm0zIDBoMm0yIDBoM20zIDBoNG0zIDBoNG00IDBoMW0xIDBoM20xIDBoMW0zIDBoMW0yIDBoMm0xIDBoM20xIDBoMW0xIDBoMW0tNjkgMWgzbTEgMGgxbTcgMGgzbTEgMGgybTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgybTMgMGgybTEgMGgxbTUgMGgzbTEgMGgybTEgMGgybTIgMGgybTEgMGgybTEgMGgxbTEgMGgybTMgMGgzbTEgMGgxbS02OSAxaDNtMSAwaDZtMSAwaDFtMiAwaDFtMSAwaDdtMSAwaDRtMSAwaDFtMiAwaDhtNCAwaDFtMSAwaDNtMiAwaDFtMyAwaDFtMSAwaDhtMSAwaDFtMSAwaDFtLTY5IDFoM20xIDBoMW0zIDBoMm0yIDBoM20yIDBoM20xIDBoM20zIDBoMW0yIDBoM20zIDBoMm0xIDBoMW00IDBoMW0xIDBoMW0xIDBoMW0yIDBoMW01IDBoMW0yIDBoMW0zIDBoNW0tNjggMWg0bTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGgybTUgMGgxbTIgMGg3bTEgMGgxbTEgMGgybTMgMGgybTIgMGg0bTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbS02NSAxaDFtMyAwaDFtMyAwaDNtNSAwaDNtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDJtMyAwaDFtMyAwaDJtMSAwaDFtMSAwaDNtMSAwaDJtMSAwaDJtMiAwaDRtMSAwaDFtMiAwaDFtMyAwaDRtLTY3IDFoOW0yIDBoMm00IDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoN20xIDBoM20xIDBoMW0xIDBoMW0zIDBoM20xIDBoMW0xIDBoMm0zIDBoNW0xIDBoM20tNjkgMWgxbTEgMGgzbTIgMGgxbTEgMGgxbTMgMGgxbTEgMGgybTQgMGgxbTIgMGgxbTQgMGgzbTIgMGgzbTMgMGgybTIgMGgzbTIgMGgybTIgMGgxbTIgMGgybTIgMGgzbTIgMGgybS02NyAxaDFtMiAwaDFtMiAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDVtMyAwaDNtMyAwaDFtMSAwaDFtNCAwaDJtNCAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMiAwaDJtMSAwaDFtNSAwaDFtMSAwaDFtMSAwaDFtLTY4IDFoMm0xIDBoM20xIDBoM20xIDBoMW0yIDBoMm0xIDBoNG0yIDBoNG0xIDBoMW0xIDBoMm02IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoM20xIDBoM20yIDBoNG0yIDBoMm0tNjggMWgxbTEgMGgybTEgMGgxbTEgMGgybTEgMGg1bTEgMGgxbTMgMGgxbTMgMGg0bTcgMGg0bTIgMGgzbTQgMGgybTQgMGg0bTEgMGgxbTIgMGgxbTIgMGgxbTEgMGgxbS02NiAxaDNtNiAwaDFtMSAwaDFtNSAwaDJtMSAwaDFtMSAwaDJtNSAwaDJtMiAwaDFtMiAwaDFtMSAwaDFtMiAwaDFtNSAwaDFtMiAwaDFtMyAwaDNtMiAwaDZtLTY1IDFoMW0xIDBoNG0xIDBoMm0xIDBoMm0yIDBoMW0xIDBoM20xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0yIDBoMW0zIDBoMW0xIDBoMW0xIDBoMW0zIDBoMm0xIDBoMW0xIDBoM20tNjMgMWgzbTMgMGgybTEgMGgzbTEgMGgxbTEgMGgxbTIgMGgxbTIgMGgxbTQgMGgybTMgMGgxbTMgMGgybTIgMGgybTMgMGgxbTEgMGgzbTQgMGgzbTYgMGgybTEgMGgxbS02NyAxaDJtMSAwaDFtMSAwaDJtMiAwaDFtMSAwaDJtNSAwaDRtMiAwaDNtMiAwaDFtNSAwaDJtMSAwaDNtNCAwaDRtMSAwaDFtMSAwaDFtMyAwaDVtMiAwaDNtMSAwaDFtLTY4IDFoMm0zIDBoMW00IDBoM20xIDBoMW0xIDBoMW0xIDBoMm0yIDBoMW00IDBoNG0zIDBoMW0xIDBoMm0yIDBoMm0xIDBoMW0zIDBoMW0xIDBoMW0zIDBoMW0xIDBoMW0yIDBoMm00IDBoM20xIDBoMW0tNjggMWgxbTEgMGgxbTEgMGgybTEgMGgybTMgMGgxbTEgMGgybTIgMGgxbTEgMGgybTEgMGgybTEgMGgxbTIgMGgybTEgMGgxbTEgMGg1bTIgMGgxbTIgMGgxbTEgMGgzbTIgMGgxbTQgMGgxbTMgMGgybTEgMGgxbTIgMGgxbS02OCAxaDFtMyAwaDJtNiAwaDFtMSAwaDNtMSAwaDRtMSAwaDVtMSAwaDFtMSAwaDNtMiAwaDJtMSAwaDFtMiAwaDFtMSAwaDFtMyAwaDFtMiAwaDRtMSAwaDFtMiAwaDFtMSAwaDNtMSAwaDFtMSAwaDJtLTY4IDFoMW0xIDBoMm0xIDBoMm0yIDBoM20zIDBoMm0zIDBoMW0xIDBoMW0xIDBoNW0zIDBoNm0xIDBoMW0yIDBoMm02IDBoMm0zIDBoMW0xIDBoM20xIDBoMW0xIDBoMm0yIDBoMW0tNjkgMWgybTUgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTIgMGgxbTEgMGgybTIgMGgybTMgMGgybTIgMGgybTEgMGgybTMgMGgxbTIgMGgxbTIgMGgxbTMgMGgxbTEgMGgxbTEgMGgybTMgMGgxbTIgMGgxbTIgMGgzbS02OCAxaDFtMiAwaDFtMiAwaDJtMSAwaDFtNCAwaDFtMSAwaDFtMiAwaDNtMSAwaDJtMSAwaDNtMSAwaDJtMSAwaDFtMSAwaDRtNCAwaDFtMyAwaDRtNCAwaDFtNCAwaDJtMSAwaDNtLTY0IDFoM201IDBoMm0xIDBoMW0yIDBoM20xIDBoMW0xIDBoMW00IDBoM20yIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoNG0yIDBoNW0xIDBoMW0xIDBoMm0xIDBoNG0xIDBoMW0tNjYgMWgxbTMgMGgybTQgMGgxbTIgMGgybTIgMGgzbTIgMGgxbTIgMGgxbTYgMGgybTMgMGgybTIgMGgybTEgMGgxbTEgMGgybTEgMGgxbTQgMGgybTEgMGgxbTIgMGgxbTEgMGgybTEgMGgybS02NyAxaDFtMSAwaDFtMyAwaDFtMSAwaDJtMSAwaDFtNCAwaDJtMiAwaDFtMSAwaDFtMyAwaDJtMiAwaDFtMiAwaDhtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDJtMiAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtLTY4IDFoN20xIDBoMW00IDBoMW0yIDBoM20yIDBoMm0xIDBoNG0xIDBoMm0yIDBoMTVtMyAwaDJtMyAwaDFtMSAwaDNtNCAwaDFtLTY0IDFoMm00IDBoMm0xIDBoMW0zIDBoM204IDBoMW0yIDBoM20xIDBoMW0xIDBoMW0yIDBoMW0yIDBoMm0zIDBoM20xIDBoMm0xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMW0zIDBoMW0xIDBoMW0tNjkgMWgxbTQgMGgzbTUgMGgxbTEgMGgybTMgMGgxbTIgMGgxbTEgMGgybTEgMGgybTUgMGgxbTMgMGgxbTIgMGgxbTMgMGgybTIgMGgybTEgMGgybTIgMGgybTIgMGgzbTEgMGgzbS02OCAxaDRtMSAwaDFtMiAwaDJtMyAwaDRtMiAwaDNtMSAwaDJtMSAwaDJtMiAwaDFtMiAwaDJtMSAwaDJtMSAwaDNtNCAwaDFtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDFtMSAwaDJtMyAwaDFtMSAwaDFtMSAwaDFtLTY5IDFoMW0xIDBoMW0xIDBoM20yIDBoM20xIDBoMW0zIDBoM20xIDBoMm00IDBoMm0xIDBoMW0xIDBoMm0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW0yIDBoMm0zIDBoM20xIDBoMm0yIDBoNG0yIDBoMm0tNjkgMWgxbTYgMGgxbTIgMGgxbTEgMGgzbTEgMGgzbTIgMGgxbTEgMGgxbTMgMGgxbTQgMGg2bTMgMGgzbTEgMGgxbTEgMGgzbTEgMGgxbTEgMGgybTIgMGgxbTggMGgxbS02NyAxaDFtMiAwaDJtMSAwaDNtMSAwaDJtMSAwaDJtMSAwaDNtMSAwaDJtMyAwaDEzbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTEgMGg3bTEgMGgxbS02MSAxaDRtMiAwaDRtOSAwaDFtMiAwaDNtMyAwaDNtNiAwaDNtMSAwaDFtMSAwaDJtMSAwaDdtMyAwaDNtMSAwaDFtLTY5IDFoN20zIDBoMm0xIDBoMm0yIDBoMm0xIDBoNG0yIDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoM20yIDBoMW0xIDBoMW02IDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoMm0xIDBoMm0tNjkgMWgxbTUgMGgxbTIgMGgzbTMgMGgxbTEgMGgxbTQgMGgxbTEgMGgxbTIgMGgybTIgMGgybTMgMGgzbTEgMGg3bTMgMGgxbTMgMGgxbTEgMGgzbTEgMGgxbTMgMGgxbTEgMGgxbS02NyAxaDFtMSAwaDNtMSAwaDFtMyAwaDZtMSAwaDFtNCAwaDJtNCAwaDJtMiAwaDVtMyAwaDJtNCAwaDFtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDVtMiAwaDFtLTY4IDFoMW0xIDBoM20xIDBoMW0zIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0yIDBoMW0xIDBoMm0xIDBoMm0yIDBoMW01IDBoMW0xIDBoMm0xIDBoMW0xIDBoMW00IDBoMm0yIDBoNG0xIDBoMW0yIDBoNG0tNjggMWgxbTEgMGgzbTEgMGgxbTcgMGgxbTIgMGgybTEgMGgybTIgMGgxbTEgMGgybTEgMGgybTEgMGgybTIgMGgxbTEgMGg0bTEgMGg2bTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbTIgMGg0bTEgMGgzbS02OSAxaDFtNSAwaDFtMiAwaDRtMSAwaDVtMiAwaDNtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMiAwaDJtMSAwaDFtMSAwaDNtNSAwaDFtMSAwaDJtMSAwaDFtMiAwaDFtMyAwaDFtMSAwaDJtMiAwaDJtLTY5IDFoN20xIDBoMW0yIDBoMW0xIDBoMW0xIDBoNG0zIDBoMm0yIDBoMW0zIDBoMm0xIDBoMW05IDBoM20xIDBoM20xIDBoMW0xIDBoMW0xIDBoOG0yIDBoMyIvPjwvZz48L3N2Zz4K" download="yohan-lemonnier-contact-qr.svg">Télécharger le QR code</a>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span><b>Yohan Lemonnier</b> · Meaux / Villenoy (77100 / 77124), Seine-et-Marne</span>
+      <a href="https://github.com/lemonnier210" target="_blank" rel="noopener">GitHub — lemonnier210</a>
+      <span class="indeed-mention"><span class="indeed-word">indeed</span><span class="indeed-sep" aria-hidden="true"></span><span class="indeed-status">Profil actif · CV déposé</span></span>
+      <button class="print-btn" type="button" id="printBtn" aria-expanded="false" aria-controls="printNote">Version imprimable / PDF</button>
+    </div>
+    <p class="print-note" id="printNote">La page est mise en forme pour l'impression : utilisez la fonction « Imprimer » de votre navigateur ou de votre téléphone, puis choisissez « Enregistrer au format PDF » pour obtenir un fichier propre à envoyer, QR code et coordonnées compris.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Boutons « copier » avec retour visuel dans la page
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var text = btn.getAttribute("data-copy");
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = "Copié ✓";
+        setTimeout(function(){ btn.textContent = old; }, 2000);
+      };
+      var fallback = function(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch(e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else { fallback(); }
+    });
+  });
+
+  // Aide impression (window.print est indisponible dans le cadre hôte)
+  var printBtn = document.getElementById("printBtn");
+  var printNote = document.getElementById("printNote");
+  if (printBtn && printNote) {
+    printBtn.addEventListener("click", function(){
+      var open = printNote.classList.toggle("show");
+      printBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        printNote.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      }
+    });
+  }
+
+  // État actif de la navigation au défilement
+  var navLinks = {};
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    navLinks[a.getAttribute("data-nav")] = a;
+  });
+  if ("IntersectionObserver" in window) {
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && navLinks[en.target.id]) {
+          Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.remove("active"); });
+          navLinks[en.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    ["apropos","projet","competences","parcours","formation"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) navIO.observe(el);
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
