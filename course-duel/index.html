@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Course Duel — Yohan contre Oncle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#141b3d; }
+  body {
+    font-family:"Nunito", system-ui, sans-serif; color:#fff;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    touch-action: none; user-select:none; -webkit-user-select:none;
+  }
+  #app { position:relative; width:100%; max-width:560px; height:calc(100dvh - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); margin:0 auto; overflow:hidden; background:#1b2452; }
+  @media (min-width:600px){ #app{ box-shadow:0 0 60px rgba(0,0,0,.6);} }
+  canvas#game { position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+  /* ---------- HUD ---------- */
+  #hud { position:absolute; top:0; left:0; right:0; padding:10px 10px 0; display:none; z-index:5; pointer-events:none; }
+  #hud.on { display:block; }
+  .hud-row { display:flex; gap:8px; }
+  .pcard { flex:1; background:rgba(10,14,40,.72); border:2px solid rgba(255,255,255,.25); border-radius:16px; padding:6px 10px 7px; backdrop-filter: blur(4px); min-width:0; }
+  .pcard.me { border-color:#ffd93d; }
+  .pcard .pname { font-family:"Fredoka",sans-serif; font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; gap:6px;}
+  .dot { width:12px;height:12px;border-radius:50%; flex:0 0 auto; border:2px solid #fff; }
+  .pcard .pstats { font-size:13px; font-weight:900; opacity:.95; display:flex; gap:10px; }
+  .pcard.dead { opacity:.55; filter:grayscale(.7); }
+  #speedbar { text-align:center; margin-top:6px; font-family:"Fredoka",sans-serif; font-weight:700; font-size:14px; text-shadow:0 2px 6px rgba(0,0,0,.7); }
+  #banner { position:absolute; top:18%; left:50%; transform:translateX(-50%); z-index:6; background:rgba(10,14,40,.85); border:2px solid #ffd93d; color:#ffd93d; font-family:"Fredoka",sans-serif; font-weight:700; font-size:17px; padding:10px 18px; border-radius:999px; display:none; text-align:center; max-width:92%; pointer-events:none; }
+
+  /* ---------- Touch controls ---------- */
+  #controls { position:absolute; left:0; right:0; bottom:0; z-index:5; display:none; padding:0 12px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  #controls.on { display:block; }
+  .ctl-row { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; }
+  .ctl-group { display:flex; gap:10px; }
+  .ctl {
+    width:68px; height:68px; border-radius:22px; border:3px solid rgba(255,255,255,.85);
+    background:rgba(20,26,64,.62); color:#fff; font-size:30px; font-family:"Fredoka",sans-serif; font-weight:700;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; backdrop-filter: blur(3px);
+    touch-action:none;
+  }
+  .ctl small { font-size:10px; font-weight:900; letter-spacing:.04em; }
+  .ctl:active { background:#ffd93d; color:#23204a; transform:scale(.94); }
+  .ctl.jump { background:rgba(255,107,53,.75); }
+  .ctl.duck { background:rgba(38,198,218,.65); }
+
+  /* ---------- Overlays / menus ---------- */
+  .overlay { position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:12px; background:linear-gradient(180deg, rgba(16,20,52,.35), rgba(16,20,52,.78)); overflow-y:auto; }
+  .overlay.hidden { display:none; }
+  .panel { width:100%; max-width:440px; background:rgba(24,30,72,.94); border:3px solid rgba(255,255,255,.22); border-radius:28px; padding:16px 18px 14px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.5); margin:auto; }
+  h1.logo { font-family:"Fredoka",sans-serif; font-size:40px; line-height:.95; margin:0 0 4px; font-weight:700; letter-spacing:.01em;
+    background:linear-gradient(180deg,#ffe45e,#ff9f2e); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(160,60,0,.55)); }
+  .tagline { font-weight:900; font-size:15px; margin:0 0 10px; color:#cfe0ff; }
+  .howto { display:flex; justify-content:center; gap:8px; margin:0 0 12px; flex-wrap:wrap; }
+  .howto span { background:rgba(255,255,255,.12); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:900; }
+  label.field { display:block; text-align:left; font-weight:900; font-size:13px; margin:0 0 6px 4px; color:#cfe0ff; }
+  input[type="text"] { width:100%; min-height:52px; border-radius:16px; border:3px solid rgba(255,255,255,.3); background:#11173c; color:#fff;
+    font-family:"Fredoka",sans-serif; font-size:20px; font-weight:600; padding:10px 14px; text-align:center; outline:none; }
+  input[type="text"]:focus { border-color:#ffd93d; }
+  .chips { display:flex; gap:8px; justify-content:center; margin:8px 0 12px; }
+  .chip { min-height:40px; padding:8px 18px; border-radius:999px; border:2px solid rgba(255,255,255,.4); background:transparent; color:#fff; font-family:"Fredoka",sans-serif; font-weight:600; font-size:16px; cursor:pointer; }
+  .chip.sel { background:#ffd93d; color:#23204a; border-color:#ffd93d; }
+  .bigbtn { display:block; width:100%; min-height:56px; border:none; border-radius:20px; cursor:pointer; margin:0 0 8px;
+    font-family:"Fredoka",sans-serif; font-size:21px; font-weight:700; color:#fff; padding:14px 16px;
+    box-shadow:0 6px 0 rgba(0,0,0,.35); transition:transform .06s; }
+  .bigbtn:active { transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .bigbtn:disabled { opacity:.5; }
+  .btn-create { background:linear-gradient(180deg,#ff8a3d,#ff5e3a); }
+  .btn-join { background:linear-gradient(180deg,#2ec5e8,#1b8fe0); }
+  .btn-solo { background:linear-gradient(180deg,#8b5cf6,#6d3bd1); }
+  .btn-go { background:linear-gradient(180deg,#3ddc84,#17b978); font-size:24px; }
+  .btn-ghost { background:rgba(255,255,255,.14); box-shadow:none; font-size:16px; min-height:48px; }
+  .or { display:flex; align-items:center; gap:10px; color:#9fb4e8; font-weight:900; font-size:13px; margin:8px 0; }
+  .or::before,.or::after{ content:""; flex:1; height:2px; background:rgba(255,255,255,.18); border-radius:2px; }
+  .joinrow { display:flex; gap:8px; }
+  .joinrow input { flex:1; text-transform:uppercase; letter-spacing:.35em; font-size:24px; min-width:0; }
+  .joinrow .bigbtn { width:auto; flex:0 0 auto; margin:0; padding:14px 20px; }
+  #codeDisplay { font-family:"Fredoka",sans-serif; font-size:56px; font-weight:700; letter-spacing:.28em; margin:6px 0 2px 14px; color:#ffd93d; text-shadow:0 4px 0 rgba(160,60,0,.6); }
+  .status { font-weight:900; font-size:15px; color:#cfe0ff; margin:10px 0; min-height:22px; }
+  .status.err { color:#ff8f8f; }
+  .spinner { width:34px;height:34px;margin:12px auto;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#ffd93d;animation:spin .8s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  .steps { text-align:left; font-weight:800; font-size:15px; line-height:1.55; margin:12px 4px; color:#e6eeff; }
+  .steps b{ color:#ffd93d; }
+
+  #countdown { position:absolute; inset:0; z-index:9; display:none; align-items:center; justify-content:center; pointer-events:none; }
+  #countdown.on{ display:flex; }
+  #countNum { font-family:"Fredoka",sans-serif; font-size:130px; font-weight:700; color:#ffd93d; text-shadow:0 8px 0 rgba(160,60,0,.65), 0 14px 40px rgba(0,0,0,.6); }
+  .pop { animation:pop .55s ease; }
+  @keyframes pop{ 0%{transform:scale(1.7);} 100%{transform:scale(1);} }
+
+  .result-vs { display:flex; gap:10px; margin:14px 0; }
+  .result-card { flex:1; background:rgba(255,255,255,.1); border-radius:18px; padding:12px 8px; border:3px solid transparent; }
+  .result-card.winner { border-color:#ffd93d; background:rgba(255,217,61,.16); }
+  .result-card .rn { font-family:"Fredoka",sans-serif; font-weight:700; font-size:18px; }
+  .result-card .rd { font-family:"Fredoka",sans-serif; font-weight:700; font-size:30px; }
+  .result-card .rs { font-weight:900; font-size:13px; color:#cfe0ff; }
+  h2.title { font-family:"Fredoka",sans-serif; font-size:32px; margin:0 0 4px; font-weight:700; }
+  .crown { font-size:52px; line-height:1; }
+  #toast { position:absolute; bottom:110px; left:50%; transform:translateX(-50%); z-index:20; background:#11173c; border:2px solid #ffd93d; color:#fff; font-weight:900; padding:10px 18px; border-radius:999px; display:none; max-width:92%; text-align:center; font-size:14px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="hud-row">
+      <div class="pcard me" id="cardMe">
+        <div class="pname"><span class="dot" id="dotMe"></span><span id="nameMe">Yohan</span><span id="youTag" style="font-size:11px;background:#ffd93d;color:#23204a;border-radius:99px;padding:1px 7px;">TOI</span></div>
+        <div class="pstats"><span id="distMe">0 m</span><span>🪙 <span id="coinsMe">0</span></span><span id="scoreMe">0 pts</span></div>
+      </div>
+      <div class="pcard" id="cardOpp">
+        <div class="pname"><span class="dot" id="dotOpp"></span><span id="nameOpp">Oncle</span></div>
+        <div class="pstats"><span id="distOpp">0 m</span><span>🪙 <span id="coinsOpp">0</span></span><span id="scoreOpp">0 pts</span></div>
+      </div>
+    </div>
+    <div id="speedbar">🏃 <span id="speedVal">0</span> km/h</div>
+  </div>
+  <div id="banner"></div>
+
+  <div id="controls">
+    <div class="ctl-row">
+      <div class="ctl-group">
+        <button class="ctl" id="btnLeft" aria-label="Aller à gauche">◀<small>GAUCHE</small></button>
+        <button class="ctl" id="btnRight" aria-label="Aller à droite">▶<small>DROITE</small></button>
+      </div>
+      <div class="ctl-group">
+        <button class="ctl duck" id="btnDuck" aria-label="Se baisser">▼<small>BAISSER</small></button>
+        <button class="ctl jump" id="btnJump" aria-label="Sauter">▲<small>SAUTER</small></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="countdown"><div id="countNum">3</div></div>
+
+  <!-- MENU -->
+  <div class="overlay" id="menuOverlay">
+    <div class="panel">
+      <h1 class="logo">COURSE DUEL</h1>
+      <p class="tagline">🏃 Yohan contre Oncle : qui ira le plus loin sans se planter ?</p>
+      <div class="howto">
+        <span>👆 Glisse ◀ ▶ pour changer de couloir</span>
+        <span>⬆ Sauter</span>
+        <span>⬇ Se baisser</span>
+      </div>
+      <label class="field" for="myName">Ton prénom de champion :</label>
+      <input type="text" id="myName" value="Yohan" maxlength="14" autocomplete="off">
+      <div class="chips">
+        <button class="chip sel" id="chipYohan" type="button">😎 Yohan</button>
+        <button class="chip" id="chipOncle" type="button">🧔 Oncle</button>
+      </div>
+
+      <button class="bigbtn btn-create" id="btnCreate">🎮 Créer une partie</button>
+      <p style="margin:0;font-size:13px;font-weight:800;color:#9fb4e8;">Tu obtiens un code à donner à ton adversaire</p>
+
+      <div class="or">OU REJOINDRE AVEC UN CODE</div>
+      <div class="joinrow">
+        <input type="text" id="joinCode" placeholder="CODE" maxlength="5" autocomplete="off" autocapitalize="characters">
+        <button class="bigbtn btn-join" id="btnJoin">Rejoindre</button>
+      </div>
+
+      <div class="or">OU TOUT SEUL</div>
+      <button class="bigbtn btn-solo" id="btnSolo">🤖 Entraînement solo</button>
+      <p class="status" id="menuStatus"></p>
+    </div>
+  </div>
+
+  <!-- LOBBY -->
+  <div class="overlay hidden" id="lobbyOverlay">
+    <div class="panel">
+      <h2 class="title" id="lobbyTitle">Ta partie est créée !</h2>
+      <div id="lobbyCodeWrap">
+        <p style="margin:8px 0 0;font-weight:900;color:#cfe0ff;">Donne ce code à ton adversaire,<br>il le tape sur son téléphone :</p>
+        <div id="codeDisplay">-----</div>
+        <button class="bigbtn btn-join" id="btnCopyCode" style="min-height:52px;font-size:18px;">📋 Copier le code</button>
+      </div>
+      <div class="steps" id="lobbySteps">
+        <b>1.</b> Ton adversaire ouvre le même lien du jeu<br>
+        <b>2.</b> Il tape le code et appuie sur <b>Rejoindre</b><br>
+        <b>3.</b> Vous verrez vos <b>deux personnages</b> sur la même piste !
+      </div>
+      <div class="spinner" id="lobbySpinner"></div>
+      <p class="status" id="lobbyStatus">En attente de ton adversaire…</p>
+      <button class="bigbtn btn-go" id="btnStart" style="display:none;">🏁 LANCER LA COURSE !</button>
+      <button class="bigbtn btn-ghost" id="btnCancelLobby">Annuler</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="overlay hidden" id="resultOverlay">
+    <div class="panel">
+      <div class="crown" id="resultEmoji">🏆</div>
+      <h2 class="title" id="resultTitle">Yohan gagne !</h2>
+      <p class="tagline" id="resultSub" style="margin-bottom:4px;"></p>
+      <div class="result-vs">
+        <div class="result-card" id="resMe">
+          <div class="rn" id="resNameMe">Yohan</div>
+          <div class="rd" id="resDistMe">0 m</div>
+          <div class="rs" id="resScoreMe">0 pts · 🪙 0</div>
+        </div>
+        <div class="result-card" id="resOpp">
+          <div class="rn" id="resNameOpp">Oncle</div>
+          <div class="rd" id="resDistOpp">0 m</div>
+          <div class="rs" id="resScoreOpp">0 pts · 🪙 0</div>
+        </div>
+      </div>
+      <button class="bigbtn btn-go" id="btnRematch">🔁 REVANCHE !</button>
+      <p class="status" id="resultStatus"></p>
+      <button class="bigbtn btn-ghost" id="btnMenu">Retour au menu</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var canvas = $("game"), ctx = canvas.getContext("2d");
+var W=0,H=0,DPR=1;
+function resize(){
+  var r = $("app").getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W*DPR); canvas.height = Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener("resize", resize); resize();
+
+/* ================= ÉTAT ================= */
+var COLORS = {
+  host:  { body:"#ff5e3a", dark:"#c93a1e", cap:"#ffd93d", skin:"#f2b183", pants:"#2743a6" },
+  guest: { body:"#1b9fe0", dark:"#1273ad", cap:"#3ddc84", skin:"#c68642", pants:"#3b2d8f" },
+  robot: { body:"#8b5cf6", dark:"#6d3bd1", cap:"#ff5e8a", skin:"#cfd8ff", pants:"#2a2a4a" }
+};
+function freshPlayer(name, colorKey){
+  return { name:name, color:COLORS[colorKey], colorKey:colorKey,
+    lane:0, laneX:0, jumpY:0, vy:0, duckT:0, duckAmt:0,
+    dist:0, coins:0, score:0, alive:true, runPhase:Math.random()*6,
+    collected:{}, finalDist:0 };
+}
+var mode = "menu";           // menu | lobby | countdown | race | spectate | result
+var role = null;             // host | guest | solo
+var me = freshPlayer("Yohan","host");
+var opp = freshPlayer("Oncle","guest");
+var oppTarget = { laneX:0, jumpY:0, duckAmt:0, dist:0 };
+var seed = 1, raceTime = 0, speed = 0, lastTs = 0, shake = 0;
+var peer = null, conn = null, myCode = "", connected = false;
+var oppDeadInfo = null, winnerAnnounced = false, aiState = null;
+var sendTimer = 0;
+
+var ROW_START = 48, ROW_GAP = 21;
+function hashRand(s, i, salt){
+  var x = (s ^ Math.imul(i+1, 374761393) ^ Math.imul(salt+1, 668265263)) >>> 0;
+  x = Math.imul(x ^ (x>>>13), 1274126177) >>> 0;
+  return ((x ^ (x>>>16)) >>> 0) / 4294967296;
+}
+/* Parcours déterministe : même graine = mêmes obstacles sur les 2 téléphones */
+function rowData(i){
+  var dist = ROW_START + i*ROW_GAP;
+  var r = hashRand(seed, i, 1), r2 = hashRand(seed, i, 2), r3 = hashRand(seed, i, 3), r4 = hashRand(seed, i, 4);
+  var obstacles = [], coins = [];
+  var lanes = [-1,0,1];
+  var mainLane = lanes[Math.floor(r2*3)];
+  var type = r < 0.30 ? "low" : (r < 0.55 ? "high" : (r < 0.82 ? "full" : "coins"));
+  if (type === "coins"){
+    for (var c=0;c<6;c++) coins.push({ lane:mainLane, dist:dist-8+c*2.2, id:i+"-"+c });
+  } else if (type === "full"){
+    obstacles.push({ lane:mainLane, type:"full" });
+    if (r3 < 0.45){ // deuxième couloir bloqué, il en reste toujours un libre
+      var others = lanes.filter(function(l){ return l!==mainLane; });
+      obstacles.push({ lane:others[Math.floor(r4*2)], type:"full" });
+    }
+    var free = lanes.filter(function(l){ return !obstacles.some(function(o){return o.lane===l;}); });
+    var coinLane = free[Math.floor(r4*free.length)];
+    for (var c2=0;c2<4;c2++) coins.push({ lane:coinLane, dist:dist-7+c2*2.2, id:i+"-"+c2 });
+  } else { // low (à sauter) ou high (à passer en se baissant)
+    if (r3 < 0.28){ lanes.forEach(function(l){ obstacles.push({lane:l,type:type}); }); }
+    else {
+      obstacles.push({ lane:mainLane, type:type });
+      if (r3 < 0.62){
+        var others2 = lanes.filter(function(l){ return l!==mainLane; });
+        obstacles.push({ lane:others2[Math.floor(r4*2)], type:type });
+      }
+    }
+    if (r4 < 0.6) for (var c3=0;c3<4;c3++) coins.push({ lane:mainLane, dist:dist-7+c3*2.2, id:i+"-"+c3 });
+  }
+  return { index:i, dist:dist, obstacles:obstacles, coins:coins };
+}
+function rowsNear(dist, behind, ahead){
+  var rows = [];
+  var i0 = Math.max(0, Math.floor((dist-behind-ROW_START)/ROW_GAP));
+  var i1 = Math.ceil((dist+ahead-ROW_START)/ROW_GAP);
+  for (var i=i0;i<=i1;i++) rows.push(rowData(i));
+  return rows;
+}
+
+/* ================= ACTIONS ================= */
+function actLeft(p){ if (p.alive && p.lane > -1) p.lane--; }
+function actRight(p){ if (p.alive && p.lane < 1) p.lane++; }
+function actJump(p){
+  if (!p.alive) return;
+  if (p.jumpY <= 0.01){ p.vy = 7.6; p.duckT = 0; }
+}
+function actDuck(p){
+  if (!p.alive) return;
+  p.duckT = 0.62;
+  if (p.jumpY > 0.05) p.vy = Math.min(p.vy, -11); // retombée rapide
+}
+function myAction(fn){
+  if (mode !== "race" || !me.alive) return;
+  fn(me); sendState(true);
+}
+$("btnLeft").addEventListener("pointerdown", function(e){ e.preventDefault(); myAction(actLeft); });
+$("btnRight").addEventListener("pointerdown", function(e){ e.preventDefault(); myAction(actRight); });
+$("btnJump").addEventListener("pointerdown", function(e){ e.preventDefault(); myAction(actJump); });
+$("btnDuck").addEventListener("pointerdown", function(e){ e.preventDefault(); myAction(actDuck); });
+window.addEventListener("keydown", function(e){
+  if (e.key==="ArrowLeft"||e.key==="q"||e.key==="a") myAction(actLeft);
+  else if (e.key==="ArrowRight"||e.key==="d") myAction(actRight);
+  else if (e.key==="ArrowUp"||e.key==="z"||e.key==="w"||e.key===" ") { e.preventDefault(); myAction(actJump); }
+  else if (e.key==="ArrowDown"||e.key==="s") myAction(actDuck);
+});
+/* Swipe */
+var touchStart = null;
+canvas.addEventListener("pointerdown", function(e){ touchStart = {x:e.clientX, y:e.clientY}; });
+canvas.addEventListener("pointermove", function(e){
+  if (!touchStart) return;
+  var dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 28) return;
+  if (Math.abs(dx) > Math.abs(dy)) myAction(dx>0 ? actRight : actLeft);
+  else myAction(dy>0 ? actDuck : actJump);
+  touchStart = {x:e.clientX, y:e.clientY};
+});
+canvas.addEventListener("pointerup", function(){ touchStart = null; });
+canvas.addEventListener("pointercancel", function(){ touchStart = null; });
+
+/* ================= PHYSIQUE / COLLISIONS ================= */
+function updatePlayer(p, dt, spd){
+  if (!p.alive) return;
+  p.dist += spd * dt;
+  p.laneX += (p.lane - p.laneX) * Math.min(1, dt*11);
+  if (p.jumpY > 0 || p.vy > 0){
+    p.vy -= 21 * dt; p.jumpY += p.vy * dt;
+    if (p.jumpY <= 0){ p.jumpY = 0; p.vy = 0; }
+  }
+  if (p.duckT > 0) p.duckT -= dt;
+  var targetDuck = (p.duckT > 0 && p.jumpY <= 0.01) ? 1 : 0;
+  p.duckAmt += (targetDuck - p.duckAmt) * Math.min(1, dt*16);
+  p.runPhase += dt * (6 + spd*0.55);
+  p.score = Math.floor(p.dist) + p.coins*25;
+  checkCollisions(p);
+}
+function checkCollisions(p){
+  var rows = rowsNear(p.dist, 2, 2);
+  for (var k=0;k<rows.length;k++){
+    var row = rows[k];
+    for (var c=0;c<row.coins.length;c++){
+      var coin = row.coins[c];
+      if (!p.collected[coin.id] && Math.abs(coin.dist - p.dist) < 1.1 &&
+          Math.abs(p.laneX - coin.lane) < 0.55 && p.jumpY < 1.35){
+        p.collected[coin.id] = true; p.coins++;
+      }
+    }
+    if (Math.abs(row.dist - p.dist) < 0.85){
+      for (var o=0;o<row.obstacles.length;o++){
+        var ob = row.obstacles[o];
+        if (Math.abs(p.laneX - ob.lane) >= 0.55) continue;
+        var crash = false;
+        if (ob.type === "low")  crash = p.jumpY < 0.55;
+        if (ob.type === "high") crash = p.duckAmt < 0.55;
+        if (ob.type === "full") crash = true;
+        if (crash){ killPlayer(p); return; }
+      }
+    }
+  }
+}
+function killPlayer(p){
+  if (!p.alive) return;
+  p.alive = false; p.finalDist = p.dist;
+  if (p === me){
+    shake = 14;
+    if (navigator.vibrate) navigator.vibrate(200);
+    sendMsg({ t:"dead", dist:Math.round(p.dist), score:p.score, coins:p.coins });
+    if (opp.alive){
+      mode = "spectate";
+      $("controls").classList.remove("on");
+      showBanner("💥 Aïe ! Tu t'es planté à " + Math.round(p.dist) + " m… regarde " + opp.name + " finir !");
+    } else finishRace();
+  } else {
+    oppDeadInfo = { dist:Math.round(p.dist), score:p.score, coins:p.coins };
+    if (me.alive && !winnerAnnounced){
+      winnerAnnounced = true;
+      showBanner("🎉 " + opp.name + " s'est planté ! Continue pour le score, champion !");
+    }
+    if (!me.alive) finishRace();
+  }
+}
+
+/* ================= IA SOLO ================= */
+function updateAI(dt){
+  if (!opp.alive) return;
+  var aiSpeed = speed * (0.985 + 0.03*Math.sin(raceTime*0.7));
+  var look = rowsNear(opp.dist, 0, 60);
+  for (var k=0;k<look.length;k++){
+    var row = look[k], gap = row.dist - opp.dist;
+    if (gap < 0 || gap > 26) continue;
+    if (aiState.handledRow === row.index) continue;
+    var mine = row.obstacles.filter(function(o){ return o.lane === opp.lane; });
+    var willErr = hashRand(seed ^ 0xBEEF, row.index, 9) < 0.10; // le robot se plante parfois !
+    if (!mine.length){ aiState.handledRow = row.index; continue; }
+    var ob = mine[0];
+    if (ob.type === "full"){
+      if (gap < 20){
+        aiState.handledRow = row.index;
+        if (!willErr){
+          var free = [-1,0,1].filter(function(l){ return !row.obstacles.some(function(o){return o.lane===l;}); });
+          opp.lane = free[Math.floor(hashRand(seed,row.index,12)*free.length)];
+        }
+      }
+    } else if (ob.type === "low"){
+      if (gap < aiSpeed*0.34){ aiState.handledRow = row.index; if (!willErr) actJump(opp); }
+    } else if (ob.type === "high"){
+      if (gap < aiSpeed*0.30){ aiState.handledRow = row.index; if (!willErr) actDuck(opp); }
+    }
+    break;
+  }
+  updatePlayer(opp, dt, aiSpeed);
+}
+
+/* ================= RÉSEAU (PeerJS / WebRTC) ================= */
+function sendMsg(obj){ if (conn && conn.open) { try{ conn.send(obj); }catch(e){} } }
+function sendState(force){
+  if (role === "solo" || !connected) return;
+  sendMsg({ t:"state", lane:me.lane, laneX:+me.laneX.toFixed(2), jumpY:+me.jumpY.toFixed(2),
+    duckAmt:+me.duckAmt.toFixed(2), dist:Math.round(me.dist*10)/10,
+    coins:me.coins, score:me.score, alive:me.alive, phase:+me.runPhase.toFixed(2) });
+}
+function handleMsg(m){
+  if (!m || !m.t) return;
+  if (m.t === "hello"){ // je suis l'hôte, l'invité vient d'arriver
+    opp.name = cleanName(m.name, "Oncle");
+    $("lobbyStatus").textContent = "🎉 " + opp.name + " est connecté ! Prêt ?";
+    $("lobbySpinner").style.display = "none";
+    $("btnStart").style.display = "block";
+    sendMsg({ t:"welcome", name:me.name });
+  }
+  else if (m.t === "welcome"){ // je suis l'invité
+    opp.name = cleanName(m.name, "Yohan");
+    $("lobbyStatus").textContent = "🎉 Connecté à " + opp.name + " ! Il va lancer la course…";
+    $("lobbySpinner").style.display = "block";
+  }
+  else if (m.t === "start"){
+    seed = m.seed;
+    beginCountdown();
+  }
+  else if (m.t === "state"){
+    oppTarget.laneX = m.laneX; oppTarget.jumpY = m.jumpY; oppTarget.duckAmt = m.duckAmt;
+    oppTarget.dist = m.dist; opp.coins = m.coins; opp.score = m.score;
+    opp.runPhase = m.phase || opp.runPhase;
+    if (!m.alive && opp.alive){ opp.dist = m.dist; killPlayer(opp); }
+  }
+  else if (m.t === "dead"){
+    opp.dist = m.dist; opp.score = m.score; opp.coins = m.coins;
+    killPlayer(opp);
+  }
+  else if (m.t === "rematch"){
+    if (role === "host") startRaceAsHost();
+    else $("resultStatus").textContent = opp.name + " veut une revanche…";
+  }
+  else if (m.t === "bye"){
+    onOpponentLeft();
+  }
+}
+function cleanName(n, fallback){
+  n = String(n||"").trim().slice(0,14);
+  return n || fallback;
+}
+function makeCode(){
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = "";
+  for (var i=0;i<5;i++) code += chars[Math.floor(Math.random()*chars.length)];
+  return code;
+}
+function peerIdFor(code){ return "course-duel-yohan-" + code.toLowerCase(); }
+function destroyPeer(){
+  try{ if (conn) conn.close(); }catch(e){}
+  try{ if (peer) peer.destroy(); }catch(e){}
+  conn = null; peer = null; connected = false;
+}
+function wireConn(c){
+  conn = c;
+  c.on("data", handleMsg);
+  c.on("close", function(){ if (mode==="race"||mode==="spectate"||mode==="countdown") onOpponentLeft(); });
+  c.on("error", function(){});
+}
+function onOpponentLeft(){
+  connected = false;
+  if (mode === "race" && me.alive){
+    opp.alive = false; opp.finalDist = opp.dist;
+    showBanner("📴 " + opp.name + " s'est déconnecté… tu gagnes par forfait si tu tiens !");
+    winnerAnnounced = true;
+  } else if (mode === "spectate"){
+    finishRace();
+  } else if (mode === "lobby"){
+    $("lobbyStatus").textContent = "😢 Ton adversaire s'est déconnecté.";
+    $("lobbyStatus").classList.add("err");
+  }
+}
+function peerUnavailable(){
+  return typeof Peer === "undefined";
+}
+
+$("btnCreate").addEventListener("click", function(){
+  me.name = cleanName($("myName").value, "Yohan");
+  if (peerUnavailable()){ menuError("Connexion impossible ici 😢 Essaie l'entraînement solo !"); return; }
+  role = "host"; myCode = makeCode();
+  showLobby(true);
+  $("lobbyStatus").textContent = "Création de la partie…";
+  $("lobbyStatus").classList.remove("err");
+  destroyPeer();
+  peer = new Peer(peerIdFor(myCode));
+  peer.on("open", function(){
+    $("codeDisplay").textContent = myCode;
+    $("lobbyStatus").textContent = "En attente de ton adversaire… donne-lui le code !";
+  });
+  peer.on("connection", function(c){
+    wireConn(c);
+    c.on("open", function(){ connected = true; });
+  });
+  peer.on("error", function(err){
+    if (err && err.type === "unavailable-id"){ myCode = makeCode(); $("btnCreate").click(); return; }
+    $("lobbyStatus").textContent = "😢 Ça n'a pas marché (" + (err&&err.type||"réseau") + "). Réessaie ou joue en solo.";
+    $("lobbyStatus").classList.add("err");
+    $("lobbySpinner").style.display = "none";
+  });
+});
+$("btnJoin").addEventListener("click", function(){
+  var code = $("joinCode").value.trim().toUpperCase();
+  if (code.length < 4){ menuError("Tape le code de 5 lettres donné par ton adversaire 🙂"); return; }
+  me.name = cleanName($("myName").value, "Oncle");
+  if (me.name === "Yohan") me.name = "Oncle"; // l'invité, c'est l'oncle par défaut
+  if (peerUnavailable()){ menuError("Connexion impossible ici 😢 Essaie l'entraînement solo !"); return; }
+  role = "guest"; myCode = code;
+  showLobby(false);
+  $("lobbyStatus").textContent = "Connexion à la partie " + code + "…";
+  $("lobbyStatus").classList.remove("err");
+  destroyPeer();
+  peer = new Peer();
+  peer.on("open", function(){
+    var c = peer.connect(peerIdFor(code), { reliable:true });
+    wireConn(c);
+    var opened = false;
+    c.on("open", function(){
+      opened = true; connected = true;
+      sendMsg({ t:"hello", name:me.name });
+      $("lobbyStatus").textContent = "Connecté ! On attend le départ…";
+    });
+    setTimeout(function(){
+      if (!opened && mode === "lobby"){
+        $("lobbyStatus").textContent = "😢 Partie introuvable. Vérifie le code : l'autre téléphone doit avoir créé la partie et rester sur l'écran du code.";
+        $("lobbyStatus").classList.add("err");
+        $("lobbySpinner").style.display = "none";
+      }
+    }, 9000);
+  });
+  peer.on("error", function(err){
+    if (err && err.type === "peer-unavailable"){
+      $("lobbyStatus").textContent = "😢 Aucune partie avec ce code. Vérifie les lettres et que l'autre téléphone attend toujours.";
+    } else {
+      $("lobbyStatus").textContent = "😢 Connexion impossible (" + (err&&err.type||"réseau") + "). Réessaie !";
+    }
+    $("lobbyStatus").classList.add("err");
+    $("lobbySpinner").style.display = "none";
+  });
+});
+$("btnCopyCode").addEventListener("click", function(){
+  var done = function(){ toast("📋 Code " + myCode + " copié ! Envoie-le à ton adversaire."); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(myCode).then(done, function(){ toast("Ton code : " + myCode); });
+  } else toast("Ton code : " + myCode);
+});
+$("btnCancelLobby").addEventListener("click", function(){ sendMsg({t:"bye"}); destroyPeer(); backToMenu(); });
+$("btnStart").addEventListener("click", function(){ startRaceAsHost(); });
+$("btnSolo").addEventListener("click", function(){
+  me.name = cleanName($("myName").value, "Yohan");
+  role = "solo"; destroyPeer();
+  seed = Math.floor(Math.random()*1e9);
+  setupPlayers();
+  beginCountdown();
+});
+$("btnRematch").addEventListener("click", function(){
+  $("resultStatus").textContent = "";
+  if (role === "solo"){ seed = Math.floor(Math.random()*1e9); setupPlayers(); beginCountdown(); }
+  else if (role === "host"){ startRaceAsHost(); }
+  else if (connected){ sendMsg({t:"rematch"}); $("resultStatus").textContent = "Demande envoyée à " + opp.name + "… ça repart !"; }
+  else $("resultStatus").textContent = "😢 Adversaire déconnecté. Retourne au menu pour recréer une partie.";
+});
+$("btnMenu").addEventListener("click", function(){ sendMsg({t:"bye"}); destroyPeer(); backToMenu(); });
+
+function startRaceAsHost(){
+  seed = Math.floor(Math.random()*1e9);
+  sendMsg({ t:"start", seed:seed });
+  setupPlayers();
+  beginCountdown();
+}
+function setupPlayers(){
+  var myColor = role === "guest" ? "guest" : "host";
+  var oppName = role === "solo" ? "Robot Filou" : opp.name;
+  var oppColor = role === "solo" ? "robot" : (role === "guest" ? "host" : "guest");
+  var myName = me.name;
+  me = freshPlayer(myName, myColor);
+  opp = freshPlayer(oppName, oppColor);
+  opp.lane = 1; opp.laneX = 1; me.lane = -1; me.laneX = -1; // côte à côte au départ !
+  oppTarget = { laneX:1, jumpY:0, duckAmt:0, dist:0 };
+  oppDeadInfo = null; winnerAnnounced = false;
+  aiState = { handledRow:-1 };
+  raceTime = 0; speed = 11;
+  updateHudNames();
+}
+function beginCountdown(){
+  if (role !== "solo" && me.dist === undefined) setupPlayers();
+  if (mode === "result" || mode === "lobby" || mode === "menu") { /* joueurs déjà prêts ou à préparer */ }
+  if (role === "guest") setupPlayers();
+  $("menuOverlay").classList.add("hidden");
+  $("lobbyOverlay").classList.add("hidden");
+  $("resultOverlay").classList.add("hidden");
+  $("hud").classList.add("on");
+  $("controls").classList.add("on");
+  hideBanner();
+  mode = "countdown";
+  var seq = ["3","2","1","GO ! 🏃💨"], i = 0;
+  var cd = $("countdown"), num = $("countNum");
+  cd.classList.add("on");
+  function step(){
+    if (mode !== "countdown"){ cd.classList.remove("on"); return; }
+    if (i >= seq.length){ cd.classList.remove("on"); mode = "race"; lastTs = performance.now(); return; }
+    num.textContent = seq[i];
+    num.classList.remove("pop"); void num.offsetWidth; num.classList.add("pop");
+    if (navigator.vibrate) navigator.vibrate(i===3 ? 120 : 40);
+    i++;
+    setTimeout(step, i===4 ? 550 : 750);
+  }
+  step();
+}
+function finishRace(){
+  mode = "result";
+  $("controls").classList.remove("on");
+  hideBanner();
+  var myD = Math.round(me.finalDist || me.dist), oppD = Math.round(opp.finalDist || opp.dist);
+  var iWin = myD > oppD, tie = myD === oppD;
+  $("resultEmoji").textContent = tie ? "🤝" : (iWin ? "🏆" : "😅");
+  $("resultTitle").textContent = tie ? "Égalité parfaite !" : (iWin ? me.name + " gagne !" : opp.name + " gagne !");
+  $("resultSub").textContent = tie ? "Incroyable, vous êtes tombés au même endroit !"
+    : iWin ? "Bravo champion, tu as tenu " + (myD-oppD) + " m de plus ! 🎉"
+    : opp.name + " a tenu " + (oppD-myD) + " m de plus… la revanche s'impose !";
+  $("resNameMe").textContent = me.name; $("resNameOpp").textContent = opp.name;
+  $("resDistMe").textContent = myD + " m"; $("resDistOpp").textContent = oppD + " m";
+  $("resScoreMe").textContent = me.score + " pts · 🪙 " + me.coins;
+  $("resScoreOpp").textContent = opp.score + " pts · 🪙 " + opp.coins;
+  $("resMe").classList.toggle("winner", iWin);
+  $("resOpp").classList.toggle("winner", !iWin && !tie);
+  $("resultStatus").textContent = "";
+  setTimeout(function(){ if (mode==="result") $("resultOverlay").classList.remove("hidden"); }, 650);
+}
+function backToMenu(){
+  mode = "menu"; role = null;
+  $("hud").classList.remove("on"); $("controls").classList.remove("on");
+  $("lobbyOverlay").classList.add("hidden"); $("resultOverlay").classList.add("hidden");
+  $("menuOverlay").classList.remove("hidden");
+  hideBanner();
+  me = freshPlayer(cleanName($("myName").value,"Yohan"), "host");
+  opp = freshPlayer("Oncle", "guest"); opp.laneX = 1; opp.lane = 1; me.laneX = -1; me.lane = -1;
+}
+function showLobby(isHost){
+  mode = "lobby";
+  $("menuOverlay").classList.add("hidden");
+  $("resultOverlay").classList.add("hidden");
+  $("lobbyOverlay").classList.remove("hidden");
+  $("lobbyTitle").textContent = isHost ? "🎮 Ta partie est créée !" : "🔗 On rejoint la partie…";
+  $("lobbyCodeWrap").style.display = isHost ? "block" : "none";
+  $("lobbySteps").style.display = isHost ? "block" : "none";
+  $("codeDisplay").textContent = isHost ? myCode : "";
+  $("btnStart").style.display = "none";
+  $("lobbySpinner").style.display = "block";
+}
+function menuError(msg){ var s=$("menuStatus"); s.textContent = msg; s.classList.add("err"); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.style.display="none"; }, 3200);
+}
+var bannerTimer = null;
+function showBanner(msg){
+  var b = $("banner"); b.textContent = msg; b.style.display = "block";
+  clearTimeout(bannerTimer); bannerTimer = setTimeout(hideBanner, 4200);
+}
+function hideBanner(){ $("banner").style.display = "none"; }
+
+/* Nom + chips */
+function syncChips(){
+  var v = $("myName").value.trim();
+  $("chipYohan").classList.toggle("sel", v === "Yohan");
+  $("chipOncle").classList.toggle("sel", v === "Oncle");
+}
+$("chipYohan").addEventListener("click", function(){ $("myName").value = "Yohan"; syncChips(); });
+$("chipOncle").addEventListener("click", function(){ $("myName").value = "Oncle"; syncChips(); });
+$("myName").addEventListener("input", syncChips);
+/* Code pré-rempli si le lien contient ?code=XXXXX */
+try{
+  var q = new URLSearchParams(window.location.search).get("code");
+  if (q) $("joinCode").value = q.toUpperCase().slice(0,5);
+}catch(e){}
+
+function updateHudNames(){
+  $("nameMe").textContent = me.name; $("nameOpp").textContent = opp.name;
+  $("dotMe").style.background = me.color.body; $("dotOpp").style.background = opp.color.body;
+}
+function updateHud(){
+  $("distMe").textContent = Math.round(me.dist) + " m";
+  $("distOpp").textContent = Math.round(opp.dist) + " m";
+  $("coinsMe").textContent = me.coins; $("coinsOpp").textContent = opp.coins;
+  $("scoreMe").textContent = me.score + " pts"; $("scoreOpp").textContent = opp.score + " pts";
+  $("speedVal").textContent = Math.round(speed*3.6);
+  $("cardMe").classList.toggle("dead", !me.alive);
+  $("cardOpp").classList.toggle("dead", !opp.alive);
+}
+
+/* ================= DESSIN ================= */
+function horizonY(){ return H*0.34; }
+function groundY(){ return H*0.86; }
+function project(distAhead, laneX){
+  // distAhead : mètres devant la caméra
+  var t = 1 / (1 + Math.max(0,distAhead)*0.055);       // 1 = tout près, 0 = horizon
+  var y = horizonY() + (groundY()-horizonY()) * Math.pow(t, 1.35);
+  var laneW = (W*0.30) * Math.pow(t,1.15) + 4;
+  var x = W/2 + laneX * laneW;
+  return { x:x, y:y, t:t, laneW:laneW, scale:Math.pow(t,1.2) };
+}
+function drawScene(now){
+  // Ciel coucher de soleil
+  var sky = ctx.createLinearGradient(0,0,0,horizonY()*1.4);
+  sky.addColorStop(0,"#232a6b"); sky.addColorStop(0.55,"#7b3f98"); sky.addColorStop(1,"#ff8a5c");
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,horizonY()+2);
+  // Soleil + nuages
+  ctx.fillStyle = "#ffd93d";
+  ctx.beginPath(); ctx.arc(W*0.78, horizonY()*0.52, Math.min(W,H)*0.075, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.75)";
+  var camDist = (mode==="menu"||mode==="lobby") ? now*0.004 : me.dist;
+  for (var ci=0; ci<4; ci++){
+    var cx = ((ci*173 + now*0.008) % (W+160)) - 80, cy = 30 + ci*26;
+    ctx.beginPath(); ctx.ellipse(cx, cy, 42, 13, 0, 0, 7); ctx.ellipse(cx+30, cy+4, 30, 10, 0, 0, 7); ctx.fill();
+  }
+  // Immeubles des deux côtés
+  for (var side=-1; side<=1; side+=2){
+    for (var bi=0; bi<7; bi++){
+      var bd = bi*16 + (16 - (camDist % 16));
+      var p = project(bd, side*2.55);
+      var bw = 130*p.scale+8, bh = (170 + hashRand(7, bi + (side>0?40:0) + Math.floor(camDist/16), 3)*190) * p.scale + 4;
+      ctx.fillStyle = ["#2b2f63","#3a2f6e","#24305e","#46306e"][(bi + (side>0?2:0)) % 4];
+      ctx.fillRect(p.x-bw/2, p.y-bh, bw, bh);
+      ctx.fillStyle = "rgba(255,217,61,.85)";
+      var cols = 3, rowsW = 5;
+      for (var wx=0; wx<cols; wx++) for (var wy=0; wy<rowsW; wy++){
+        if (hashRand(bi*10+wx, wy + Math.floor(camDist/16), side>0?5:6) > 0.45)
+          ctx.fillRect(p.x-bw/2 + bw*(0.15+wx*0.3), p.y-bh + bh*(0.12+wy*0.17), Math.max(2,bw*0.14), Math.max(2,bh*0.09));
+      }
+    }
+  }
+  // Sol + piste
+  var gnd = ctx.createLinearGradient(0,horizonY(),0,H);
+  gnd.addColorStop(0,"#4a3a72"); gnd.addColorStop(1,"#241c4a");
+  ctx.fillStyle = gnd; ctx.fillRect(0,horizonY(),W,H-horizonY());
+  var pNearL = project(-4,-1.85), pNearR = project(-4,1.85), pFarL = project(160,-1.85), pFarR = project(160,1.85);
+  ctx.fillStyle = "#5b4a8a";
+  ctx.beginPath(); ctx.moveTo(pNearL.x,H); ctx.lineTo(pFarL.x,pFarL.y); ctx.lineTo(pFarR.x,pFarR.y); ctx.lineTo(pNearR.x,H); ctx.closePath(); ctx.fill();
+  // Rails + traverses
+  [-1,0,1].forEach(function(lane){
+    [-0.32,0.32].forEach(function(off){
+      var a = project(-4, lane+off), b = project(160, lane+off);
+      ctx.strokeStyle = "rgba(220,228,255,.8)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(a.x,H); ctx.lineTo(b.x,b.y); ctx.stroke();
+    });
+  });
+  ctx.fillStyle = "rgba(46,32,86,.9)";
+  for (var td=0; td<90; td+=3){
+    var dAhead = td - (camDist % 3);
+    var tp = project(dAhead, 0);
+    var tw = tp.laneW*3.5, th = Math.max(1.5, 9*tp.scale);
+    ctx.fillRect(tp.x-tw/2, tp.y-th/2, tw, th);
+  }
+  // Lampadaires qui défilent
+  for (var ld=0; ld<96; ld+=12){
+    var lampAhead = ld - (camDist % 12);
+    [-2.05, 2.05].forEach(function(lane){
+      var lp = project(lampAhead, lane);
+      if (lp.t < 0.04) return;
+      var lh = 120*lp.scale+6;
+      ctx.strokeStyle = "#1c1745"; ctx.lineWidth = Math.max(2, 6*lp.scale);
+      ctx.beginPath(); ctx.moveTo(lp.x, lp.y); ctx.lineTo(lp.x, lp.y-lh); ctx.stroke();
+      ctx.fillStyle = "#ffe98a";
+      ctx.beginPath(); ctx.arc(lp.x, lp.y-lh, Math.max(2.5, 11*lp.scale), 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,233,138,.25)";
+      ctx.beginPath(); ctx.arc(lp.x, lp.y-lh, Math.max(5, 24*lp.scale), 0, 7); ctx.fill();
+    });
+  }
+  // Lignes de couloirs
+  [-0.5,0.5].forEach(function(lane){
+    var a = project(-4,lane), b = project(160,lane);
+    ctx.strokeStyle = "rgba(255,217,61,.55)"; ctx.lineWidth = 4; ctx.setLineDash([16,14]);
+    ctx.beginPath(); ctx.moveTo(a.x,H); ctx.lineTo(b.x,b.y); ctx.stroke(); ctx.setLineDash([]);
+  });
+}
+function drawObstacle(ob, distAhead){
+  var p = project(distAhead, ob.lane);
+  if (p.t < 0.03) return;
+  var w = p.laneW*0.92, s = p.scale;
+  ctx.save(); ctx.translate(p.x, p.y);
+  if (ob.type === "low"){ // barrière à sauter
+    var h = 74*s+4;
+    ctx.fillStyle = "#333"; ctx.fillRect(-w/2, -h, 7*s+2, h); ctx.fillRect(w/2-7*s-2, -h, 7*s+2, h);
+    for (var i=0;i<5;i++){ ctx.fillStyle = i%2 ? "#fff" : "#ff5e3a"; ctx.fillRect(-w/2 + i*w/5, -h, w/5+1, h*0.42); }
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(0,2,w*0.55,7*s+2,0,0,7); ctx.fill();
+  } else if (ob.type === "high"){ // panneau : se baisser !
+    var top = -(150*s+8), barH = 62*s+6;
+    ctx.fillStyle = "#333"; ctx.fillRect(-w/2, top, 7*s+2, -top); ctx.fillRect(w/2-7*s-2, top, 7*s+2, -top);
+    ctx.fillStyle = "#1b9fe0"; roundRect(-w/2, top, w, barH, 10*s+3); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(2,4*s); roundRect(-w/2, top, w, barH, 10*s+3); ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.font = "700 " + Math.max(10, 34*s) + "px Fredoka, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("▼", 0, top + barH/2);
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(0,2,w*0.55,7*s+2,0,0,7); ctx.fill();
+  } else { // train / bloc plein : changer de couloir !
+    var th2 = 190*s+10;
+    ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(0,3,w*0.6,9*s+2,0,0,7); ctx.fill();
+    var grad = ctx.createLinearGradient(0,-th2,0,0);
+    grad.addColorStop(0,"#e8452c"); grad.addColorStop(1,"#a82a18");
+    ctx.fillStyle = grad; roundRect(-w/2, -th2, w, th2, 16*s+4); ctx.fill();
+    ctx.fillStyle = "#ffd93d"; roundRect(-w/2, -th2*0.30, w, th2*0.13, 6*s+2); ctx.fill();
+    ctx.fillStyle = "#bfe9ff"; roundRect(-w*0.36, -th2*0.88, w*0.72, th2*0.34, 10*s+3); ctx.fill();
+    ctx.fillStyle = "#fff7ae";
+    ctx.beginPath(); ctx.arc(-w*0.30, -th2*0.10, Math.max(2,11*s), 0, 7); ctx.arc(w*0.30, -th2*0.10, Math.max(2,11*s), 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "700 " + Math.max(9, 26*s) + "px Fredoka, sans-serif";
+    ctx.textAlign = "center"; ctx.fillText("🚧", 0, -th2*0.42);
+  }
+  ctx.restore();
+}
+function roundRect(x,y,w,h,r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function drawCoin(coin, distAhead, now){
+  var p = project(distAhead, coin.lane);
+  if (p.t < 0.03) return;
+  var r = Math.max(2, 20*p.scale);
+  var bob = Math.sin(now*0.006 + coin.dist)*4*p.scale;
+  var squash = Math.abs(Math.cos(now*0.005 + coin.dist*0.7))*0.75+0.25;
+  ctx.save(); ctx.translate(p.x, p.y - 46*p.scale - bob); ctx.scale(squash,1);
+  ctx.fillStyle = "#ffd93d"; ctx.beginPath(); ctx.arc(0,0,r,0,7); ctx.fill();
+  ctx.strokeStyle = "#e09a00"; ctx.lineWidth = Math.max(1.5, 4*p.scale); ctx.stroke();
+  ctx.fillStyle = "#e09a00"; ctx.font = "700 " + r*1.15 + "px Fredoka, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("★",0,1);
+  ctx.restore();
+}
+function drawRunner(p, distAhead, xOffset, isMe, now){
+  var pr = project(Math.max(-2.5, distAhead), p.laneX);
+  var s = Math.max(0.35, pr.scale) * (isMe ? 1.12 : 1.0);
+  var jumpPx = p.jumpY * 95 * s;
+  var x = pr.x + xOffset, ground = pr.y;
+  var dead = !p.alive;
+  ctx.save();
+  // Ombre
+  ctx.fillStyle = "rgba(0,0,0,.35)";
+  ctx.beginPath(); ctx.ellipse(x, ground+4, 34*s*(1-p.jumpY*0.25), 9*s, 0, 0, 7); ctx.fill();
+  ctx.translate(x, ground - jumpPx);
+  if (dead) ctx.rotate(1.25); // tombé !
+  var duck = p.duckAmt;
+  var bodyH = (86 - duck*38) * s, bodyW = (46 + duck*16) * s;
+  var legSwing = Math.sin(p.runPhase) * (p.jumpY>0.05 ? 0.35 : 1);
+  var legLen = 44*s*(1-duck*0.45);
+  ctx.lineCap = "round";
+  // Jambes
+  ctx.strokeStyle = p.color.pants; ctx.lineWidth = 15*s;
+  ctx.beginPath(); ctx.moveTo(-8*s, -bodyH*0.42); ctx.lineTo(-8*s + legSwing*26*s, -bodyH*0.42 + legLen); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(9*s, -bodyH*0.42); ctx.lineTo(9*s - legSwing*26*s, -bodyH*0.42 + legLen); ctx.stroke();
+  // Chaussures
+  ctx.fillStyle = "#fff";
+  ctx.beginPath(); ctx.ellipse(-8*s + legSwing*28*s, -bodyH*0.42 + legLen + 3*s, 13*s, 7*s, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(9*s - legSwing*28*s, -bodyH*0.42 + legLen + 3*s, 13*s, 7*s, 0, 0, 7); ctx.fill();
+  // Bras
+  ctx.strokeStyle = p.color.dark; ctx.lineWidth = 13*s;
+  ctx.beginPath(); ctx.moveTo(-bodyW/2, -bodyH*0.86); ctx.lineTo(-bodyW/2 - 14*s - legSwing*16*s, -bodyH*0.86 + 40*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bodyW/2, -bodyH*0.86); ctx.lineTo(bodyW/2 + 14*s + legSwing*16*s, -bodyH*0.86 + 40*s); ctx.stroke();
+  // Corps
+  ctx.fillStyle = p.color.body;
+  roundRect(-bodyW/2, -bodyH, bodyW, bodyH*0.66, 16*s); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.9)";
+  ctx.font = "700 " + 30*s + "px Fredoka, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(p.colorKey === "robot" ? "🤖" : (isMe ? "★" : "♥"), 0, -bodyH*0.66);
+  // Tête
+  var headR = 24*s, headY = -bodyH - headR*0.72 + duck*10*s;
+  ctx.fillStyle = p.color.skin;
+  ctx.beginPath(); ctx.arc(0, headY, headR, 0, 7); ctx.fill();
+  // Casquette
+  ctx.fillStyle = p.color.cap;
+  ctx.beginPath(); ctx.arc(0, headY-3*s, headR*1.02, Math.PI, 0); ctx.fill();
+  ctx.fillRect(-headR*1.02, headY-6*s, headR*2.04, 7*s);
+  ctx.beginPath(); ctx.ellipse(headR*0.9, headY-4*s, headR*0.55, 6*s, 0.15, 0, 7); ctx.fill();
+  // Visage (vu de dos-ish, on met un grand sourire de profil rigolo)
+  ctx.fillStyle = "#23204a";
+  if (dead){
+    ctx.font = "700 " + 22*s + "px Fredoka, sans-serif";
+    ctx.fillText("✖ ✖", 0, headY+6*s);
+  } else {
+    ctx.beginPath(); ctx.arc(-8*s, headY+3*s, 3.2*s, 0, 7); ctx.arc(9*s, headY+3*s, 3.2*s, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#23204a"; ctx.lineWidth = 3.4*s;
+    ctx.beginPath(); ctx.arc(0, headY+7*s, 10*s, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
+  }
+  ctx.restore();
+  // Étiquette prénom
+  var labelY = ground - jumpPx - (86-duck*38)*s - 62*s;
+  ctx.save();
+  ctx.font = "700 " + Math.max(12, 19*s) + "px Fredoka, sans-serif";
+  var label = (isMe ? "⭐ " : "") + p.name;
+  var tw = ctx.measureText(label).width + 22;
+  ctx.fillStyle = isMe ? "#ffd93d" : "rgba(17,23,60,.88)";
+  roundRect(x-tw/2, labelY-15, tw, 30, 15); ctx.fill();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; roundRect(x-tw/2, labelY-15, tw, 30, 15); ctx.stroke();
+  ctx.fillStyle = isMe ? "#23204a" : "#fff";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(label, x, labelY+1);
+  ctx.restore();
+}
+function render(now){
+  ctx.save();
+  if (shake > 0){ ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake); shake *= 0.85; if (shake<0.4) shake=0; }
+  drawScene(now);
+  var inGame = (mode==="race"||mode==="spectate"||mode==="countdown"||mode==="result");
+  var camDist = inGame ? me.dist : 0;
+  if (inGame || mode==="menu" || mode==="lobby"){
+    // Obstacles + pièces du plus loin au plus près
+    var rows = rowsNear(camDist, 6, 110).slice().reverse();
+    rows.forEach(function(row){
+      row.coins.forEach(function(coin){
+        if (!me.collected[coin.id]) drawCoin(coin, coin.dist - camDist, now);
+      });
+      row.obstacles.forEach(function(ob){ drawObstacle(ob, ob.dist === undefined ? row.dist - camDist : ob.dist - camDist); });
+    });
+    // Les DEUX personnages : l'adversaire décalé selon l'écart de distance
+    var delta = opp.dist - me.dist;                       // >0 : il est devant
+    var oppAhead = Math.max(-3.2, Math.min(26, delta));   // borné pour rester visible
+    var sameLane = Math.abs(opp.laneX - me.laneX) < 0.6;
+    var oppOffset = sameLane ? W*0.085 : 0;
+    var meOffset = sameLane ? -W*0.045 : 0;
+    if (delta >= -1){ drawRunner(opp, oppAhead, oppOffset, false, now); drawRunner(me, 0, meOffset, true, now); }
+    else { drawRunner(me, 0, meOffset, true, now); drawRunner(opp, oppAhead, oppOffset, false, now); }
+  }
+  ctx.restore();
+}
+
+/* ================= BOUCLE ================= */
+function loop(ts){
+  requestAnimationFrame(loop);
+  var dt = Math.min(0.05, (ts - lastTs)/1000 || 0.016);
+  lastTs = ts;
+  if (mode === "race" || mode === "spectate"){
+    raceTime += dt;
+    speed = Math.min(26, 11 + raceTime*0.16); // ça accélère !
+    if (me.alive) updatePlayer(me, dt, speed);
+    if (role === "solo"){ updateAI(dt); }
+    else {
+      // interpolation douce de l'adversaire reçu par le réseau
+      opp.laneX += (oppTarget.laneX - opp.laneX) * Math.min(1, dt*14);
+      opp.jumpY += (oppTarget.jumpY - opp.jumpY) * Math.min(1, dt*18);
+      opp.duckAmt += (oppTarget.duckAmt - opp.duckAmt) * Math.min(1, dt*16);
+      if (opp.alive) opp.dist += (oppTarget.dist - opp.dist) * Math.min(1, dt*10);
+      opp.score = Math.floor(opp.dist) + opp.coins*25;
+    }
+    sendTimer += dt;
+    if (sendTimer > 0.066){ sendTimer = 0; sendState(); }
+    if (!me.alive && !opp.alive && mode !== "result") finishRace();
+    updateHud();
+  } else if (mode === "menu" || mode === "lobby"){
+    me.runPhase += dt*9; opp.runPhase += dt*9;
+    me.laneX = -1; opp.laneX = 1;
+  }
+  render(ts);
+}
+me.lane = -1; me.laneX = -1; opp.lane = 1; opp.laneX = 1;
+updateHudNames();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
